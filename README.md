@@ -1,6 +1,6 @@
 # Invariant chaos at every finite order
 
-**Yitzchak Shmalo · December 2026 · Research preprint pending human review**
+**Yitzchak Shmalo · December 2026**
 
 [Read the paper](invariant.pdf) · [LaTeX source](invariant.tex) · [Proof audit](AUDIT.md)
 
@@ -54,4 +54,4 @@ Compile `invariant.tex` with pdfLaTeX three times, with shell escape disabled.
 The ten diagrams are drawn in TikZ. The bibliography is part of the source.
 Funding, affiliation, competing interests and the role of AI are declared
 in the paper. OpenAI Codex developed the arguments, manuscript and programs
-as part of the author's Math Brain project. Independent human review remains open.
+as part of the author's Math Brain project.

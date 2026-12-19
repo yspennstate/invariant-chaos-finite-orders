@@ -1,6 +1,6 @@
 # Proof audit
 
-This is a self-audit for a research preprint pending human review.
+This is a self-audit for a research preprint.
 The claims below identify the steps on which the arguments depend and
 the limits of the computational evidence.
 
