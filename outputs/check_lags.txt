@@ -1,0 +1,8 @@
+probabilities 44
+coordinates 35904
+gap, lags, largest lag, L, bound, max observed delay, witnesses, starts
+1 1 1 12 50 10 7 144
+2 5 13 17 210 25 35 3060
+3 25 25 23 564 95 175 41400
+4 6 2003 18 740 103 42 12960
+5 13 377 20 1230 304 91 46800

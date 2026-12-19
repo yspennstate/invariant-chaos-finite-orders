@@ -1,0 +1,9 @@
+scanner comparisons 3936
+symbol assignments 46230
+r, violating inputs, legal repairs
+2 36 36
+3 48 48
+4 60 60
+5 72 72
+6 84 84
+7 96 96

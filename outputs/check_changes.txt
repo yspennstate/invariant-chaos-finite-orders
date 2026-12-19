@@ -1,0 +1,4 @@
+literal scanner comparisons 3072
+repairs, long test alone, short test alone (560, 558, 27)
+truncated periodic points, insertions, phase checks (450, 450, 2880)
+finite interval comparisons 24576
