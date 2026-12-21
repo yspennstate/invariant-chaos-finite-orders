@@ -2,6 +2,8 @@
 
 [Read the paper](invariant.pdf) · [LaTeX source](invariant.tex) · [Reproduce the finite checks](#reproduce-the-finite-checks)
 
+[Second edition, 19 December 2026](editions/v2/invariant.pdf) · [its source](editions/v2/invariant.tex) · [about this edition](editions/v2/README.md)
+
 Start with one point. If a set is forward invariant, it must also contain
 every later position of that point. Can we build a dense set like this
 in which each finite group of distinct points spends long stretches

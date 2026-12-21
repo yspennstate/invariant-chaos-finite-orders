@@ -1,0 +1,1067 @@
+{
+  "labels": {
+    "bounded": [
+      "E.5",
+      "26",
+      "subsection.E.5"
+    ],
+    "checks": [
+      "5",
+      "8",
+      "section.5"
+    ],
+    "clocks": [
+      "C.2",
+      "17",
+      "subsection.C.2"
+    ],
+    "counts": [
+      "G.1",
+      "32",
+      "subsection.G.1"
+    ],
+    "definitions": [
+      "2",
+      "2",
+      "section.2"
+    ],
+    "delay": [
+      "C.3",
+      "18",
+      "subsection.C.3"
+    ],
+    "domination": [
+      "D.1",
+      "20",
+      "subsection.D.1"
+    ],
+    "entropy": [
+      "F.1",
+      "29",
+      "subsection.F.1"
+    ],
+    "fusion": [
+      "A",
+      "10",
+      "appendix.A"
+    ],
+    "glue": [
+      "B",
+      "13",
+      "appendix.B"
+    ],
+    "ic:open": [
+      "5",
+      "9",
+      "section*.37"
+    ],
+    "infinite": [
+      "E.4",
+      "25",
+      "subsection.E.4"
+    ],
+    "intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "locate": [
+      "E.2",
+      "23",
+      "subsection.E.2"
+    ],
+    "mainbinary": [
+      "4",
+      "6",
+      "section.4"
+    ],
+    "mix": [
+      "E",
+      "21",
+      "appendix.E"
+    ],
+    "nt:ic1016": [
+      "C.3",
+      "18",
+      "section*.78"
+    ],
+    "nt:ic1025": [
+      "C.3",
+      "18",
+      "section*.79"
+    ],
+    "nt:ic1031": [
+      "C.3",
+      "18",
+      "section*.80"
+    ],
+    "nt:ic1041": [
+      "D",
+      "19",
+      "section*.81"
+    ],
+    "nt:ic1043": [
+      "D",
+      "19",
+      "section*.82"
+    ],
+    "nt:ic1047": [
+      "D",
+      "19",
+      "section*.83"
+    ],
+    "nt:ic1054": [
+      "D.1",
+      "19",
+      "section*.84"
+    ],
+    "nt:ic1071": [
+      "D.2",
+      "19",
+      "section*.85"
+    ],
+    "nt:ic1095": [
+      "D.1",
+      "20",
+      "section*.86"
+    ],
+    "nt:ic1109": [
+      "D.1",
+      "20",
+      "section*.87"
+    ],
+    "nt:ic1113": [
+      "D.1",
+      "20",
+      "section*.88"
+    ],
+    "nt:ic1137": [
+      "E.1",
+      "21",
+      "section*.89"
+    ],
+    "nt:ic1157": [
+      "E",
+      "21",
+      "section*.90"
+    ],
+    "nt:ic1192": [
+      "E.1",
+      "22",
+      "section*.91"
+    ],
+    "nt:ic1194": [
+      "E.1",
+      "22",
+      "section*.92"
+    ],
+    "nt:ic1195": [
+      "E.1",
+      "22",
+      "section*.93"
+    ],
+    "nt:ic1201": [
+      "E.1",
+      "22",
+      "section*.94"
+    ],
+    "nt:ic1213": [
+      "E.1",
+      "22",
+      "section*.95"
+    ],
+    "nt:ic1224": [
+      "E.1",
+      "22",
+      "section*.96"
+    ],
+    "nt:ic1239": [
+      "E.2",
+      "23",
+      "section*.97"
+    ],
+    "nt:ic1240": [
+      "E.2",
+      "23",
+      "section*.98"
+    ],
+    "nt:ic1243": [
+      "E.2",
+      "23",
+      "section*.99"
+    ],
+    "nt:ic1247": [
+      "E.2",
+      "23",
+      "section*.100"
+    ],
+    "nt:ic125": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "nt:ic1254": [
+      "E.2",
+      "23",
+      "section*.101"
+    ],
+    "nt:ic1266": [
+      "E.2",
+      "23",
+      "section*.102"
+    ],
+    "nt:ic127": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "nt:ic1271": [
+      "E.2",
+      "23",
+      "section*.103"
+    ],
+    "nt:ic1279": [
+      "E.2",
+      "23",
+      "section*.104"
+    ],
+    "nt:ic1284": [
+      "E.3",
+      "24",
+      "section*.105"
+    ],
+    "nt:ic1334": [
+      "7",
+      "24",
+      "section*.106"
+    ],
+    "nt:ic1347": [
+      "E.4",
+      "25",
+      "section*.107"
+    ],
+    "nt:ic1359": [
+      "E.4",
+      "25",
+      "section*.108"
+    ],
+    "nt:ic1360": [
+      "E.4",
+      "25",
+      "section*.109"
+    ],
+    "nt:ic1369": [
+      "E.4",
+      "25",
+      "section*.110"
+    ],
+    "nt:ic1394": [
+      "E.4",
+      "25",
+      "section*.111"
+    ],
+    "nt:ic1405": [
+      "E.5",
+      "26",
+      "section*.112"
+    ],
+    "nt:ic1407": [
+      "E.5",
+      "26",
+      "section*.113"
+    ],
+    "nt:ic1430": [
+      "E.5",
+      "26",
+      "section*.114"
+    ],
+    "nt:ic1434": [
+      "E.5",
+      "26",
+      "section*.115"
+    ],
+    "nt:ic1441": [
+      "E.5",
+      "27",
+      "section*.116"
+    ],
+    "nt:ic1447": [
+      "E.5",
+      "27",
+      "section*.117"
+    ],
+    "nt:ic1455": [
+      "E.6",
+      "27",
+      "section*.118"
+    ],
+    "nt:ic1465": [
+      "E.6",
+      "27",
+      "section*.119"
+    ],
+    "nt:ic1481": [
+      "E.6",
+      "27",
+      "section*.120"
+    ],
+    "nt:ic1483": [
+      "E.6",
+      "27",
+      "section*.121"
+    ],
+    "nt:ic1486": [
+      "E.6",
+      "27",
+      "section*.122"
+    ],
+    "nt:ic1492": [
+      "F",
+      "28",
+      "section*.123"
+    ],
+    "nt:ic1499": [
+      "F",
+      "28",
+      "section*.124"
+    ],
+    "nt:ic150": [
+      "2",
+      "2",
+      "section*.3"
+    ],
+    "nt:ic1503": [
+      "F.1",
+      "28",
+      "section*.125"
+    ],
+    "nt:ic1512": [
+      "F",
+      "28",
+      "section*.126"
+    ],
+    "nt:ic1515": [
+      "F",
+      "28",
+      "section*.127"
+    ],
+    "nt:ic1518": [
+      "F",
+      "28",
+      "section*.128"
+    ],
+    "nt:ic152": [
+      "2",
+      "2",
+      "section*.4"
+    ],
+    "nt:ic153": [
+      "2",
+      "2",
+      "section*.5"
+    ],
+    "nt:ic1535": [
+      "F",
+      "28",
+      "section*.129"
+    ],
+    "nt:ic154": [
+      "2",
+      "2",
+      "section*.6"
+    ],
+    "nt:ic1543": [
+      "F.2",
+      "29",
+      "section*.130"
+    ],
+    "nt:ic159": [
+      "2",
+      "2",
+      "section*.7"
+    ],
+    "nt:ic1601": [
+      "F.2",
+      "30",
+      "section*.131"
+    ],
+    "nt:ic1608": [
+      "F.2",
+      "30",
+      "section*.132"
+    ],
+    "nt:ic1609": [
+      "F.2",
+      "30",
+      "section*.133"
+    ],
+    "nt:ic1611": [
+      "F.2",
+      "30",
+      "section*.134"
+    ],
+    "nt:ic1623": [
+      "F.2",
+      "30",
+      "section*.135"
+    ],
+    "nt:ic1625": [
+      "F.2",
+      "30",
+      "section*.136"
+    ],
+    "nt:ic1652": [
+      "G",
+      "31",
+      "section*.137"
+    ],
+    "nt:ic1654": [
+      "G",
+      "31",
+      "section*.138"
+    ],
+    "nt:ic1659": [
+      "G",
+      "31",
+      "section*.139"
+    ],
+    "nt:ic1664": [
+      "G",
+      "31",
+      "section*.140"
+    ],
+    "nt:ic1674": [
+      "G",
+      "31",
+      "section*.141"
+    ],
+    "nt:ic1678": [
+      "G",
+      "31",
+      "section*.142"
+    ],
+    "nt:ic168": [
+      "2",
+      "2",
+      "section*.8"
+    ],
+    "nt:ic1683": [
+      "G",
+      "31",
+      "section*.143"
+    ],
+    "nt:ic1699": [
+      "G",
+      "32",
+      "section*.144"
+    ],
+    "nt:ic170": [
+      "2",
+      "2",
+      "section*.9"
+    ],
+    "nt:ic1709": [
+      "G.1",
+      "32",
+      "section*.145"
+    ],
+    "nt:ic1716": [
+      "G.1",
+      "32",
+      "section*.146"
+    ],
+    "nt:ic1717": [
+      "G.1",
+      "32",
+      "section*.147"
+    ],
+    "nt:ic1723": [
+      "G.1",
+      "32",
+      "section*.148"
+    ],
+    "nt:ic1724": [
+      "G.1",
+      "32",
+      "section*.149"
+    ],
+    "nt:ic1772": [
+      "G.2",
+      "33",
+      "section*.150"
+    ],
+    "nt:ic1774": [
+      "G.2",
+      "33",
+      "section*.151"
+    ],
+    "nt:ic1780": [
+      "G.2",
+      "33",
+      "section*.152"
+    ],
+    "nt:ic1791": [
+      "G.2",
+      "33",
+      "section*.153"
+    ],
+    "nt:ic183": [
+      "2",
+      "2",
+      "section*.10"
+    ],
+    "nt:ic1836": [
+      "G.3",
+      "34",
+      "section*.154"
+    ],
+    "nt:ic1839": [
+      "G.3",
+      "34",
+      "section*.155"
+    ],
+    "nt:ic184": [
+      "2",
+      "2",
+      "section*.11"
+    ],
+    "nt:ic1840": [
+      "G.3",
+      "34",
+      "section*.156"
+    ],
+    "nt:ic1859": [
+      "G.3",
+      "34",
+      "section*.157"
+    ],
+    "nt:ic1861": [
+      "G.3",
+      "34",
+      "section*.158"
+    ],
+    "nt:ic1871": [
+      "G.3",
+      "34",
+      "section*.159"
+    ],
+    "nt:ic1877": [
+      "G.3",
+      "34",
+      "section*.160"
+    ],
+    "nt:ic1884": [
+      "G.3",
+      "35",
+      "section*.161"
+    ],
+    "nt:ic1896": [
+      "G.4",
+      "35",
+      "section*.162"
+    ],
+    "nt:ic190": [
+      "2",
+      "2",
+      "section*.12"
+    ],
+    "nt:ic1922": [
+      "G.4",
+      "35",
+      "section*.163"
+    ],
+    "nt:ic196": [
+      "2",
+      "2",
+      "section*.13"
+    ],
+    "nt:ic201": [
+      "2.1",
+      "3",
+      "section*.14"
+    ],
+    "nt:ic202": [
+      "2.1",
+      "3",
+      "section*.15"
+    ],
+    "nt:ic211": [
+      "2.1",
+      "3",
+      "section*.16"
+    ],
+    "nt:ic215": [
+      "2.1",
+      "3",
+      "section*.17"
+    ],
+    "nt:ic221": [
+      "2.2",
+      "3",
+      "section*.18"
+    ],
+    "nt:ic230": [
+      "2.3",
+      "3",
+      "section*.19"
+    ],
+    "nt:ic231": [
+      "2.3",
+      "3",
+      "section*.20"
+    ],
+    "nt:ic232": [
+      "2.3",
+      "3",
+      "section*.21"
+    ],
+    "nt:ic237": [
+      "2.3",
+      "3",
+      "section*.22"
+    ],
+    "nt:ic323": [
+      "3",
+      "5",
+      "section*.23"
+    ],
+    "nt:ic325": [
+      "3",
+      "5",
+      "section*.24"
+    ],
+    "nt:ic335": [
+      "3",
+      "5",
+      "section*.25"
+    ],
+    "nt:ic336": [
+      "3",
+      "5",
+      "section*.26"
+    ],
+    "nt:ic379": [
+      "4",
+      "6",
+      "section*.27"
+    ],
+    "nt:ic380": [
+      "4",
+      "6",
+      "section*.28"
+    ],
+    "nt:ic381": [
+      "4",
+      "6",
+      "section*.29"
+    ],
+    "nt:ic382": [
+      "4",
+      "6",
+      "section*.30"
+    ],
+    "nt:ic386": [
+      "4",
+      "6",
+      "section*.31"
+    ],
+    "nt:ic395": [
+      "4.1",
+      "6",
+      "section*.32"
+    ],
+    "nt:ic399": [
+      "4.1",
+      "6",
+      "section*.33"
+    ],
+    "nt:ic474": [
+      "2",
+      "7",
+      "section*.34"
+    ],
+    "nt:ic514": [
+      "5",
+      "8",
+      "section*.35"
+    ],
+    "nt:ic526": [
+      "5",
+      "8",
+      "section*.36"
+    ],
+    "nt:ic557": [
+      "5",
+      "9",
+      "section*.38"
+    ],
+    "nt:ic564": [
+      "5",
+      "9",
+      "section*.39"
+    ],
+    "nt:ic591": [
+      "A",
+      "10",
+      "section*.40"
+    ],
+    "nt:ic592": [
+      "A",
+      "10",
+      "section*.41"
+    ],
+    "nt:ic620": [
+      "A.2",
+      "10",
+      "section*.42"
+    ],
+    "nt:ic637": [
+      "A.1",
+      "11",
+      "section*.43"
+    ],
+    "nt:ic646": [
+      "A.1",
+      "11",
+      "section*.44"
+    ],
+    "nt:ic647": [
+      "A.1",
+      "11",
+      "section*.45"
+    ],
+    "nt:ic661": [
+      "A.1",
+      "11",
+      "section*.46"
+    ],
+    "nt:ic666": [
+      "A.1",
+      "11",
+      "section*.47"
+    ],
+    "nt:ic684": [
+      "A.2",
+      "12",
+      "section*.48"
+    ],
+    "nt:ic700": [
+      "A.2",
+      "12",
+      "section*.49"
+    ],
+    "nt:ic705": [
+      "A.2",
+      "12",
+      "section*.50"
+    ],
+    "nt:ic710": [
+      "A.2",
+      "12",
+      "section*.51"
+    ],
+    "nt:ic736": [
+      "B",
+      "13",
+      "section*.52"
+    ],
+    "nt:ic742": [
+      "B",
+      "13",
+      "section*.53"
+    ],
+    "nt:ic743": [
+      "B",
+      "13",
+      "section*.54"
+    ],
+    "nt:ic758": [
+      "B",
+      "13",
+      "section*.55"
+    ],
+    "nt:ic760": [
+      "B",
+      "13",
+      "section*.56"
+    ],
+    "nt:ic761": [
+      "B",
+      "13",
+      "section*.57"
+    ],
+    "nt:ic768": [
+      "B",
+      "13",
+      "section*.58"
+    ],
+    "nt:ic769": [
+      "B",
+      "13",
+      "section*.59"
+    ],
+    "nt:ic800": [
+      "B.1",
+      "14",
+      "section*.60"
+    ],
+    "nt:ic835": [
+      "C",
+      "15",
+      "section*.61"
+    ],
+    "nt:ic842": [
+      "C",
+      "15",
+      "section*.62"
+    ],
+    "nt:ic846": [
+      "C.1",
+      "15",
+      "section*.63"
+    ],
+    "nt:ic847": [
+      "C.1",
+      "15",
+      "section*.64"
+    ],
+    "nt:ic855": [
+      "C",
+      "15",
+      "section*.65"
+    ],
+    "nt:ic859": [
+      "C",
+      "15",
+      "section*.66"
+    ],
+    "nt:ic868": [
+      "C",
+      "15",
+      "section*.67"
+    ],
+    "nt:ic888": [
+      "C.1",
+      "16",
+      "section*.68"
+    ],
+    "nt:ic890": [
+      "C.1",
+      "16",
+      "section*.69"
+    ],
+    "nt:ic896": [
+      "C.1",
+      "16",
+      "section*.70"
+    ],
+    "nt:ic938": [
+      "C.2",
+      "17",
+      "section*.71"
+    ],
+    "nt:ic944": [
+      "C.2",
+      "17",
+      "section*.72"
+    ],
+    "nt:ic948": [
+      "C.2",
+      "17",
+      "section*.73"
+    ],
+    "nt:ic950": [
+      "C.2",
+      "17",
+      "section*.74"
+    ],
+    "nt:ic952": [
+      "C.2",
+      "17",
+      "section*.75"
+    ],
+    "nt:ic955": [
+      "C.2",
+      "17",
+      "section*.76"
+    ],
+    "nt:ic993": [
+      "C.2",
+      "18",
+      "section*.77"
+    ],
+    "onto": [
+      "B.1",
+      "14",
+      "subsection.B.1"
+    ],
+    "overview": [
+      "3",
+      "5",
+      "section.3"
+    ],
+    "pass": [
+      "A.2",
+      "12",
+      "subsection.A.2"
+    ],
+    "predict": [
+      "F.2",
+      "30",
+      "subsection.F.2"
+    ],
+    "probability": [
+      "C.1",
+      "16",
+      "subsection.C.1"
+    ],
+    "ranges": [
+      "G.3",
+      "34",
+      "subsection.G.3"
+    ],
+    "rem": [
+      "G.4",
+      "35",
+      "subsection.G.4"
+    ],
+    "repair": [
+      "E.3",
+      "24",
+      "subsection.E.3"
+    ],
+    "results": [
+      "2.1",
+      "3",
+      "subsection.2.1"
+    ],
+    "rigidity": [
+      "F",
+      "28",
+      "appendix.F"
+    ],
+    "rotation": [
+      "G.2",
+      "33",
+      "subsection.G.2"
+    ],
+    "schedules": [
+      "D",
+      "19",
+      "appendix.D"
+    ],
+    "seed": [
+      "A.1",
+      "11",
+      "subsection.A.1"
+    ],
+    "symbolproof": [
+      "G",
+      "31",
+      "appendix.G"
+    ],
+    "system": [
+      "E.1",
+      "22",
+      "subsection.E.1"
+    ],
+    "twoclocks": [
+      "C",
+      "15",
+      "appendix.C"
+    ],
+    "uniformrigidity": [
+      "E.6",
+      "27",
+      "subsection.E.6"
+    ]
+  },
+  "pdf": "c54583775b12777fd9c9093d688a7f23e99d0a9d02b9ba4893d3fb376ca08a78",
+  "review": {
+    "items": {
+      "70:target-row-100@nt:ic1109": {
+        "reason": "The anchor fixes the accuracy lambda and the offsets c_i, and the following sentence defines b_ell=c_{i_ell}+a_ell.",
+        "row": 100
+      },
+      "70:target-row-112@nt:ic1239": {
+        "reason": "The anchor chooses r cylinders and the representatives x^(1),...,x^(r) in F_r.",
+        "row": 112
+      },
+      "70:target-row-116@nt:ic1247": {
+        "reason": "Display (eq:ch2) at the anchor uses B_{n-1} q_{n-1}, the length of the preceding test.",
+        "row": 116
+      },
+      "70:target-row-125@nt:ic1213": {
+        "reason": "The anchor defines F_r for r in {2,3,...} union {infinity}; F_infinity is the case r=infinity, where m_n=n+2 grows with the scale.",
+        "row": 125
+      },
+      "70:target-row-126@nt:ic1359": {
+        "reason": "The anchor takes f in F_infinity and chooses j, and the same paragraph sets p=q_j and calls the periodic sequence z.",
+        "row": 126
+      },
+      "70:target-row-138@nt:ic1481": {
+        "reason": "The anchor integrates against an invariant probability mu and concludes convergence in L^1(mu) for every continuous f.",
+        "row": 138
+      },
+      "70:target-row-169@nt:ic1717": {
+        "reason": "The display at the anchor uses log_q, and natural logarithm is fixed earlier in the paper.",
+        "row": 169
+      },
+      "70:target-row-180@nt:ic1839": {
+        "reason": "The anchor sets I_2=[1/8,3/8] for the binary alphabet and I_3=[1/12,1/4] for the ternary one.",
+        "row": 180
+      },
+      "70:target-row-188@nt:ic1922": {
+        "reason": "U and the lags d in {a,c,a+c} are defined in the program listing immediately above the anchor, and the anchor sentence restates H.",
+        "row": 188
+      },
+      "70:target-row-18@nt:ic184": {
+        "reason": "Display (eq:rec) at the anchor takes the supremum of d(T^t x,x) over x in K_j, so it introduces the image of a piece after t steps.",
+        "row": 18
+      },
+      "70:target-row-19@nt:ic184": {
+        "reason": "Display (eq:prox) at the anchor requires the lower limit of the diameter of T^t K_j to be zero.",
+        "row": 19
+      },
+      "70:target-row-22@nt:ic201": {
+        "reason": "The anchor sentence defines mixing of order r with the nonempty open sets U_1,...,U_r.",
+        "row": 22
+      },
+      "70:target-row-29@nt:ic231": {
+        "reason": "The anchor passage introduces the dense set C and the union of its images T^a C over a>=0.",
+        "row": 29
+      },
+      "70:target-row-38@nt:ic380": {
+        "reason": "The anchor defines j(x,y) as the first unequal coordinate and sets d(x,y)=b_{j(x,y)} for a strictly decreasing sequence b_j.",
+        "row": 38
+      },
+      "70:target-row-56@nt:ic646": {
+        "reason": "The anchor chooses the dense orbit w and times b_i, and the next clause puts y_i=T^{b_i}w in U_i.",
+        "row": 56
+      },
+      "70:target-row-69@nt:ic760": {
+        "reason": "The anchor chooses open sets W_i and the next sentence uses their closures as E_i.",
+        "row": 69
+      },
+      "70:target-row-6@nt:ic153": {
+        "reason": "The anchor sentence states that all intervals of times are integer intervals, which is the convention the row records for [a,b] and [a,b).",
+        "row": 6
+      },
+      "70:target-row-75@nt:ic842": {
+        "reason": "The anchor paragraph states that all logarithms are natural.",
+        "row": 75
+      },
+      "70:target-row-76@nt:ic846": {
+        "reason": "The anchor lets R be a nonempty list of at most m positive integers, and the statement quantifies over r in R.",
+        "row": 76
+      },
+      "70:target-row-78@nt:ic855": {
+        "reason": "The anchor passage takes the directed edges i -> i+r, and its next sentence counts words along a path of s edges.",
+        "row": 78
+      }
+    },
+    "source": "6fbb6a9759008de18e30d3125d18609db52914136ac1ced9e0a70b997be0c093"
+  },
+  "source": "6fbb6a9759008de18e30d3125d18609db52914136ac1ced9e0a70b997be0c093",
+  "version": "1.0"
+}
