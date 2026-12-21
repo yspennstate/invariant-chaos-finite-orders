@@ -1,5 +1,7 @@
 # Invariant chaos at every finite order
 
+Zenodo: [10.5281/zenodo.25478571](https://doi.org/10.5281/zenodo.25478571)
+
 [Read the paper](invariant.pdf) · [LaTeX source](invariant.tex) · [Reproduce the finite checks](#reproduce-the-finite-checks)
 
 [Second edition, 19 December 2026](editions/v2/invariant.pdf) · [its source](editions/v2/invariant.tex) · [about this edition](editions/v2/README.md)
