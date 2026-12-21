@@ -1,0 +1,2274 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1in,right=1in,top=.94in,bottom=.96in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,booktabs,microtype}
+\usepackage{array,longtable}
+\usepackage{tikz}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\pdfgentounicode=1
+\hypersetup{pdftitle={Invariant chaos at every finite order},pdfauthor={Yitzchak Shmalo}}
+\definecolor{navy}{HTML}{18334F}
+\definecolor{sea}{HTML}{087872}
+\definecolor{rust}{HTML}{AB4829}
+\definecolor{sky}{HTML}{D9E9F6}
+\definecolor{mist}{HTML}{EDF4F4}
+\definecolor{peach}{HTML}{FBE2D4}
+\definecolor{mint}{HTML}{C6E7E1}
+\pagestyle{plain}
+\setlength\parskip{1.9pt}
+\setlength\parindent{1.1em}
+\setlength\emergencystretch{2em}
+\setlength\abovedisplayskip{7pt}
+\setlength\belowdisplayskip{7pt}
+\linespread{1.025}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\qzero}{q_0}
+\newcommand{\qone}{q_1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\linksec}[1]{\hyperref[#1]{Section~\ref*{#1}}}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\newsec}[1]{\clearpage\section{#1}}
+\newcommand{\subpage}[1]{\clearpage\subsection{#1}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\KK}{\mathcal{K}}
+\newcommand{\BB}{\mathcal{B}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\II}{\mathcal{I}}
+\newcommand{\vv}{d_{\mathrm{TV}}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\weak}{\longrightarrow}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\img}[1]{\vspace{4pt}\par\noindent{\small #1}\par}
+\newcommand{\bfit}[1]{\textcolor{navy}{\textbf{#1}}}
+\newcommand{\sep}{\operatorname{sep}}
+\newcommand{\orb}{\operatorname{Orb}}
+\newcommand{\rd}{\overline{\operatorname{dens}}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\cyl}{\operatorname{Cyl}}
+\newcommand{\card}[1]{\#\left\{#1\right\}}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\figline}[2]{\par\smallskip\refstepcounter{figure}\label{#1}\noindent
+{\small\textbf{Figure \thefigure.}\enspace #2}\par}
+\newcommand{\Qlag}{\mathsf{Q}}
+\newcommand{\Plag}{\mathsf{P}}
+\newcommand{\Fset}{\mathsf{F}}
+\newcommand{\Hhold}{\mathsf{H}}
+\newcommand{\diamD}{\operatorname{diam}}
+\newcommand{\oz}{\{0,1\}}
+\newcommand{\Nzero}{\N_0}
+\newcommand{\ud}[1]{\overline{\mathrm d}(#1)}
+\newcommand{\eto}{\longrightarrow}
+\newcommand{\cardn}[1]{\#\{#1\}}
+\usetikzlibrary{arrows.meta,calc}
+\tikzset{txt/.style={text=navy,font=\small},thinbox/.style={rounded corners=2pt,draw=navy!50,fill=sky,align=center,inner sep=6pt},flow/.style={-{Latex[length=2mm]},draw=navy!85,line width=.75pt}}
+
+\begin{document}
+\title{Invariant chaos at every finite order}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\maketitle
+
+
+\begin{abstract}
+For a compact exact map with a fixed point, we construct a dense
+forward-invariant set that is distributionally scrambled at every finite
+order and uniformly mean chaotic. The same conclusion holds for a
+surjective map with specification. The separation constant can be chosen
+polynomially small in the order for Lipschitz maps. The main estimate
+separates an arbitrary finite list of time lags. Its observation window grows
+logarithmically in the number of lags and is independent of their size.
+
+Mixing alone can fail for triples. For every $r\ge2$ we give a
+binary subshift whose last order of mixing and last uniform order
+of invariant Li--Yorke scrambling are both $r$. A second example
+is mixing of every finite order and has dense periodic points.
+It has a dense set on which distributional scrambling is uniform
+at each order even after adjoining any bounded number of shifts.
+No infinite invariant set has a common distributional scale even
+for pairs. In these examples all invariant measures are rigid along
+a common sequence of times.
+
+We also give a positive-entropy criterion for invariant Li--Yorke
+scrambling at every order. In full shifts the sharp separation
+window for triples has length three on two symbols and two on three.
+For fixed alphabet size $q$ and order $k$ tending to infinity,
+the optimal length is $2\log_q k+O_q(\log\log k)$.
+
+\end{abstract}
+
+\section{What invariance costs}\label{intro}
+A dense invariant scrambled set must accommodate arbitrarily chosen
+\phantomsection\label{nt:ic125}time gaps along \emph{one} orbit. Suppose $x,Tx,T^2x,\ldots$ are
+distinct. Asking for uniform separation of triples in the set includes
+\phantomsection\label{nt:ic127}asking for separation of
+\[
+             T^s x,\qquad T^{s+q}x,\qquad T^{s+2q}x
+\]
+for arbitrarily large $s$, at a scale independent of $q$. In a shift,
+one can defeat this requirement by forcing a repeated word at every
+start for selected values of $q$. The difficulty is to do so without
+preventing any two prescribed finite words from occurring at all large
+relative displacements.
+
+We use this obstruction and a complementary construction of separated
+orbit segments to answer Questions 3.16 and 3.21 of Li, L\"u and Xiao
+\cite{LLX}. The numbering and conventions throughout refer to their
+arXiv version. The answers depend on two distinctions. Exactness and
+mixing give different conclusions, and the absolute-time formulation of
+specification in that paper requires attention to surjectivity.
+
+\smallskip\noindent
+\textbf{Keywords.} Distributional chaos, specification, multiple mixing,
+symbolic dynamics, partial rigidity.
+
+\clearpage\section{Orders of scrambling}\label{definitions}
+
+\phantomsection\label{nt:ic150}Unless indicated otherwise, $T\colon X\to X$ is continuous on a
+compact metric space $(X,d)$ with at least two points. Put
+\phantomsection\label{nt:ic152}$\N=\{1,2,\ldots\}$ and $\Nzero=\N\cup\{0\}$. All intervals of
+\phantomsection\label{nt:ic153}times are integer intervals. Invariance means $T(S)\subseteq S$.
+\phantomsection\label{nt:ic154}For $\mathbf x=(x_1,\ldots,x_k)$ write
+\[
+ D_t(\mathbf x)=\max_{i<j}d(T^t x_i,T^t x_j),\qquad
+ d_t(\mathbf x)=\min_{i<j}d(T^t x_i,T^t x_j).
+\]
+\phantomsection\label{nt:ic159}Given $\delta>0$, call $S$ \emph{scrambled of order $k$ at scale
+$\delta$} if each tuple of $k$ distinct points in $S$ satisfies
+\[
+       \liminf_{t\to\infty}D_t(\mathbf x)=0,\qquad
+       \limsup_{t\to\infty}d_t(\mathbf x)\ge\delta.
+\]
+All our positive results permit a strict inequality in the second
+condition upon reducing $\delta$.
+
+\phantomsection\label{nt:ic168}For $B\subseteq\Nzero$ write
+$\ud{B}=\limsup_{N\to\infty}|B\cap[0,N)|/N$. A set is
+\phantomsection\label{nt:ic170}\emph{distributionally scrambled} of order $k$ at scale $\delta$ if
+each such tuple satisfies
+\begin{equation}\label{eq:dc}
+ \ud{\{t:D_t(\mathbf x)<\varepsilon\}}=1
+ \quad(\varepsilon>0),\qquad
+ \ud{\{t:d_t(\mathbf x)>\delta\}}=1 .
+\end{equation}
+The two upper densities can be witnessed along different subsequences.
+The second condition is equivalent to lower density zero for the
+times when some pair is at distance at most $\delta$. Shifting the
+origin of a density by one leaves it unchanged.
+
+\head{Uniformity on compact subsets.}
+\phantomsection\label{nt:ic183}We seek an increasing union $S=\bigcup_{j\ge1}K_j$ of Cantor sets.
+\phantomsection\label{nt:ic184}For every $j$ we require
+\begin{align}
+ \liminf_{t\to\infty}\sup_{x\in K_j}d(T^t x,x)&=0,
+       \label{eq:rec}\\
+ \liminf_{t\to\infty}\diam T^t K_j&=0.\label{eq:prox}
+\end{align}
+\phantomsection\label{nt:ic190}This gives a uniformly chaotic set as in \cite{LLX}. For uniform mean
+chaos we strengthen \eqref{eq:prox} to
+\begin{equation}\label{eq:mean}
+  \liminf_{N\to\infty}\frac1N\sum_{t=0}^{N-1}\diam T^t K_j=0 .
+\end{equation}
+Every finite subset lies in a single $K_j$, so the corresponding
+\phantomsection\label{nt:ic196}finite-set recurrence and proximality conditions follow. A Cantor
+set here is a copy of the binary product $\oz^\N$.
+
+\clearpage\subsection{Main statements}\label{results}
+
+\phantomsection\label{nt:ic201}A system is \emph{mixing of order $r$} if for any nonempty open
+\phantomsection\label{nt:ic202}$U_1,\ldots,U_r$ there is $M$ such that
+$\bigcap_{i=1}^r T^{-t_i}U_i\ne\varnothing$ whenever
+$0=t_1<\cdots<t_r$ and $t_{i+1}-t_i\ge M$. Ordinary topological
+mixing is order two. A map is \emph{exact} if every nonempty open
+set eventually maps onto $X$. We give the precise specification
+convention in Appendix~\ref{glue}.
+
+\begin{theorem}\label{th:main}
+Suppose $T$ has a fixed point and is either exact or surjective with
+\phantomsection\label{nt:ic211}specification. There is a dense invariant uniformly mean chaotic set $S$
+which is distributionally scrambled of order $k$ at a scale
+$\delta_k>0$ for every $k\ge2$. The same set works simultaneously
+along the families of observation schedules in
+\phantomsection\label{nt:ic215}Theorem~\ref{th:schedules}. If $T$ is Lipschitz one can take
+$\delta_k=c k^{-\gamma}$ for constants $c,\gamma>0$ depending on
+the system.
+\end{theorem}
+
+\begin{theorem}\label{th:hierarchy}
+\phantomsection\label{nt:ic221}For every $r\ge2$ there is a mixing-of-order-$r$ binary subshift
+$X_r$ with a fixed point and zero entropy. It admits a dense
+invariant uniformly chaotic set scrambled at positive scales for all
+orders $2\le k\le r$. For $k>r$, no infinite invariant set in $X_r$
+is scrambled of order $k$ at any positive uniform scale. The shift is
+a homeomorphism and fails mixing of order $r+1$.
+\end{theorem}
+
+\begin{theorem}\label{th:alldist}
+\phantomsection\label{nt:ic230}There is a two-sided binary subshift $X_\infty$ of zero entropy,
+\phantomsection\label{nt:ic231}mixing of every finite order, with a fixed point and dense periodic
+\phantomsection\label{nt:ic232}points. It admits a dense set $C$ such that
+\[
+    S=\bigcup_{a\ge0}T^a C\quad\text{is uniformly mean chaotic},
+   \qquad S_h=\bigcup_{a=0}^h T^a C
+\]
+\phantomsection\label{nt:ic237}is distributionally scrambled at a positive scale $\delta_{k,h}$ for
+each $k\ge2$ and $h\ge0$. One can also impose the schedules in
+Theorem~\ref{th:schedules} on all these sets $S_h$.
+
+Yet for every $k\ge2$ and $\delta>0$ there is no infinite invariant
+set satisfying \eqref{eq:dc} at order $k$ and scale $\delta$.
+This last assertion also holds in every $X_r$ of
+Theorem~\ref{th:hierarchy}. In each example every invariant probability
+is rigid along the same sequence of times within that example.
+\end{theorem}
+
+\begin{theorem}\label{th:entropy}
+If $T$ is transitive, has a fixed point and has positive topological
+entropy, it has a dense invariant uniformly chaotic set scrambled at
+positive scales at every finite order. More generally, it suffices to
+have an ergodic invariant probability measure without partial rigidity.
+\end{theorem}
+
+\head{Answers to the two questions.}
+For Question 3.16, exactness gives the conclusion even in the
+distributional form. Topological mixing permits failure at order three
+by Theorem~\ref{th:hierarchy} with $r=2$.
+For Question 3.21 the conclusion holds for surjective compact systems.
+With the absolute-time definition in \cite{LLX}, the literal question
+omits surjectivity and has a negative answer, even on the unit interval.
+The role of the convention is explained in Appendix~\ref{onto}.
+
+\clearpage\subsection{Relation to earlier work}\label{lit}
+
+For pairs, Fory\'s, Huang, Li and Oprocha \cite{FHLO} relate
+invariant scrambling in transitive systems to the existence of a
+fixed point and failure of uniform rigidity. Fory\'s, Oprocha and
+Wilczy\'nski \cite{FOW} study invariant distributional chaos. Their
+single-lag separation result, cited as Lemma~14 in the proof of
+\cite[Proposition 3.20]{LLX}, is especially close to the problem here.
+Li and Oprocha \cite{LO} study scrambled tuples and distributional
+chaos along sequences. Yadav and Shah \cite{YS} treat distributional
+scrambling in a uniform-space setting with additional hypotheses.
+For interval maps, Oprocha \cite{Op09} showed that an invariant
+distributionally scrambled set exists exactly when the map is turbulent.
+The results here concern dense invariant sets and tuples of every
+finite order.
+
+Oprocha \cite{Op} and Chen, Liao and Wang \cite{CLW} showed
+that Devaney chaos need not imply distributional chaos.
+In Theorem~\ref{th:alldist} the example supports distributional
+chaos at every finite order. Its obstruction concerns the choice of
+one scale over a whole invariant set.
+
+Li, L\"u and Xiao \cite[Theorems 3.11 and 3.18]{LLX} identified two
+orbit criteria. One asks for separation at a single time for each
+finite configuration of offsets. The other asks for separation
+throughout the future. Their results include triples for exact
+maps and a distributional result for pairs under specification
+\cite[Propositions 3.15 and 3.20]{LLX}. We use their distinction
+between the two criteria. We include a direct Cantor construction to
+handle simultaneous orders and sampling requirements.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,txt]
+\node[thinbox,text width=3.15cm] (a) at (0,1.45) {Exactness or onto\\specification};
+\node[thinbox,text width=3.15cm] (b) at (0,0) {Multiple mixing or\\positive entropy};
+\node[thinbox,text width=3.45cm,fill=mint] (c) at (5,1.45) {Separation throughout\\each finite interval};
+\node[thinbox,text width=3.45cm,fill=mist] (d) at (5,0) {Separation at\\one time};
+\node[thinbox,text width=2.95cm,fill=mint] (e) at (10,1.45) {Distributional\\scrambling};
+\node[thinbox,text width=2.95cm,fill=mist] (f) at (10,0) {Li--Yorke\\scrambling};
+\draw[flow] (a)--(c);
+\draw[flow] (b)--(d);
+\draw[flow] (c)--(e);
+\draw[flow] (d)--(f);
+\end{tikzpicture}
+\end{center}
+\figline{fig:plan}{The two separation arguments. Both conclusions here
+use a fixed point. The lower route also uses transitivity, and multiple
+mixing gives the orders through which it is assumed.}
+
+\head{The additional ingredients.}
+For the upper route we prescribe two separated targets at sparse
+times. Two coprime spacings handle arbitrary residues of the lags.
+A finite probability argument makes the delay logarithmic in the
+number of lags. For the lower route we show that loss of a finite
+order forces partial rigidity with an explicit coefficient. The
+zero-entropy implication of partial rigidity is due to Bruin, Karpel,
+Oprocha and Radinger \cite[Theorem 2.13]{BKOR}. Our examples force
+a repeated word while retaining unrestricted placement of fewer
+words. The examples concern topological mixing for a single map.
+
+\clearpage\section{Two constructions and a measure criterion}\label{overview}
+
+\head{How frequently can the points be observed?}
+\phantomsection\label{nt:ic323}For each nondecreasing unbounded $g\colon\N\to[1,\infty)$ with
+$g(N)\le N$, consider every increasing observation schedule with
+\phantomsection\label{nt:ic325}at least $c g(N)$ observations before $N$ for all sufficiently large
+$N$. The constant $c>0$ can depend on the schedule. The set of
+Theorem~\ref{th:main} can be constructed for all these schedules and
+all orders at once, even for a countable list of such $g$. The
+essential freedom is to choose the end of a tracing interval after
+its initial waiting time is known. This permits the earlier times
+to be negligible even on very sparse schedules.
+
+\head{A uniform estimate for offsets.}
+In the systems of Theorem~\ref{th:main} two separated targets can
+\phantomsection\label{nt:ic335}be prescribed at times spaced by a fixed gap $M$. Write $P=M(M+1)$.
+\phantomsection\label{nt:ic336}Given $m$ positive lags, one orbit witnesses each lag at a fixed
+positive distance within
+\[
+       H(m)=P\left(2\left\lceil
+           \frac{\log(24m)}{\log(4/3)}\right\rceil+1\right)
+\]
+steps of every start. Uniform continuity turns a bounded delay
+into a smaller separation at the start itself. Two coprime spacings
+are used to align the endpoints, so the bound never sees the size of
+the lags. The proofs of Theorem~\ref{th:main} and its extension to
+bounded complete separable spaces with a uniformly continuous map
+are in Appendices~\ref{fusion}--\ref{schedules}.
+
+\head{How many prescribed words can coexist?}
+For the examples of Theorem~\ref{th:hierarchy}, a test at each
+scale forbids $r+1$ different words along certain equally spaced
+positions. A failed attempt to insert $r$ finite words at once
+reveals a scale at which the words line up. Repetition of selected
+blocks repairs the failure without affecting the prescribed words.
+The spacing of the scales is what protects the other tests.
+See Appendix~\ref{mix}.
+
+\head{What changes on passing to all shifts?}
+In Theorem~\ref{th:alldist} every tuple from $S$ has a positive
+distributional scale. The scale can be chosen uniformly over a
+fixed $S_h$. It must deteriorate as $h\to\infty$. A second test
+in the symbolic construction limits how often two consecutive
+words along a long arithmetic progression can differ. Its effect
+can be read in either of two ways. Every invariant probability
+is rigid along the spacings of the tests. Also the upper density
+of separation of a point from its translate at those spacings
+becomes small, uniformly over points. The proof and the explicit
+bound are in Appendix~\ref{uniformrigidity}.
+
+\head{The measure obstruction.}
+If uniform separation of $k$ shifted copies at one time is impossible,
+every ergodic invariant probability has partial rigidity coefficient at
+least $2/(k(k-1))$. In particular the example at order $r$ forces
+coefficient at least $2/(r(r+1))$. Appendix~\ref{rigidity} gives
+the measure argument and proves Theorem~\ref{th:entropy}.
+
+\clearpage\section{Sharp scales in full shifts}\label{mainbinary}
+
+\phantomsection\label{nt:ic379}For $q\ge2$ let $\Sigma_q=\{0,\ldots,q-1\}^{\Nzero}$ with the left shift.
+\phantomsection\label{nt:ic380}For distinct $x,y$ let $j(x,y)$ be the first unequal coordinate,
+\phantomsection\label{nt:ic381}and put $d(x,y)=b_{j(x,y)}$ for a strictly decreasing positive
+\phantomsection\label{nt:ic382}sequence $b_j\downarrow0$. For a finite set $A$ of offsets write
+\[
+ \Delta A=\{v-u:u,v\in A,\ u<v\}.
+\]
+\phantomsection\label{nt:ic386}Define $w_q(k)$ as the least positive $L$ such that for every
+$k$-element $A\subset\Nzero$ there is a word $x\in\Sigma_q$ with
+\begin{equation}\label{eq:window}
+       x[t,t+L)\ne x[t+d,t+d+L)
+            \qquad(t\ge0,\ d\in\Delta A).
+\end{equation}
+The word can depend on the entire set of offsets. The length cannot.
+
+\begin{theorem}\label{th:scale}
+\phantomsection\label{nt:ic395}The supremum of the scales $\delta$ at which an infinite invariant
+subset of $\Sigma_q$ is distributionally scrambled of order $k$ is
+$b_{w_q(k)-1}$. The supremum is not attained. A single dense invariant
+uniformly mean chaotic set works at all orders and all smaller scales.
+\phantomsection\label{nt:ic399}Moreover, as $k\to\infty$ with $q$ fixed,
+\[
+           w_q(k)=2\log_q k+O_q(\log\log k).
+\]
+For $n\ge3$ we have $2\le w_n(n)\le3$. The exact small values include
+\[
+    w_q(2)=1,\qquad w_2(3)=3,\qquad
+    w_3(3)=2,\qquad w_q(3)=1\quad(q\ge4).
+\]
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Setting & Window length & $b_j=2^{-j}$ & $b_j=1/(j+1)$\\
+\midrule
+Pairs on any alphabet & 1&1&1\\
+Triples on two symbols & 3&$1/4$&$1/3$\\
+Triples on three symbols & 2&$1/2$&$1/2$\\
+Triples on at least four symbols & 1&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The last two columns give strict upper endpoints. The change of metric
+matters when quoting separation constants. The proof in
+Appendix~\ref{symbolproof} includes a finite arithmetic check for the
+two triple upper bounds. Short pseudocode and a second verification
+by reading cyclic words are provided.
+
+\clearpage\subsection{The distinction between prescribed times and prescribed differences}
+\label{context}
+
+Take the three offsets $0,1,3$. Asking for three distinct symbols
+at these offsets at a \emph{single} time is possible on three symbols.
+Asking for the same distinction at every translate of the offsets
+requires inequality at all of the differences $1,2,3$. In particular,
+any four consecutive symbols sufficiently far along the word must
+be different.
+
+\begin{center}
+\begin{tikzpicture}[x=1.16cm,y=.95cm,txt]
+\foreach \i in {0,...,6} {
+  \node[above] at (\i,1.05) {$\i$};
+  \draw[navy!20] (\i,-1.88)--(\i,1.02);
+}
+\foreach \s in {0,1,2,3}{
+ \draw[sea,line width=1pt] (\s,{.7-.61*\s})--({\s+3},{.7-.61*\s});
+ \foreach \x in {0,1,3}{
+ \fill[sea] ({\s+\x},{.7-.61*\s}) circle (3pt);
+ }
+ \node[anchor=east] at (-.7,{.7-.61*\s}) {start $\s$};
+}
+\draw[rust,line width=1.4pt] (1,-1.9)--(4,-1.9);
+\foreach \x in {1,2,3,4} {\fill[rust] (\x,-1.9) circle (3pt);}
+\node[right,text=rust] at (4.3,-1.9){four sites};
+\end{tikzpicture}
+\end{center}
+\figline{fig:offsets}{The marked translates show why distances
+between nonzero offsets matter. The two sites at distance two
+in a row are its second and third marked sites. The highlighted four sites in an interior interval must
+be distinct by using the translates beginning at $0,1,2,3$.}
+
+\head{Comparison with the source.}
+The proof of \cite[Proposition 3.19]{LLX} in arXiv:1801.10266v1
+asks for distinct letters at all translates of an $n$-point list
+on an $n$-letter alphabet. Its recursive rule enforces inequalities
+at the listed nonzero offsets. Those alone can omit differences
+between offsets. The preceding example rules out that single-letter
+requirement for $n=3$. For general $n\ge3$ the offsets
+$0,1,\ldots,n-2,n$ have differences covering $1,\ldots,n$, so
+$n+1$ distinct letters would be required.
+
+The scale convention also deserves care. Under the preprint's
+\phantomsection\label{nt:ic474}metric $1/(j+1)$ and its lower distribution function counting
+distances at most the threshold, a threshold equal to the diameter
+cannot give lower density zero. The single-letter obstruction persists
+even if one changes the endpoint convention. Our result supplies
+positive scales with explicit bounds. The one-time condition in
+\cite[Proposition 3.14]{LLX} is a different assertion and is
+unaffected by this argument.
+
+\clearpage\section{Finite checks and limitations}\label{checks}
+
+Four Python programs accompany the paper. Three test finite instances of the arguments. The fourth
+implements the finite part of the proof of Theorem~\ref{th:scale}.
+
+\head{Binary labels and calendar sites.}
+\texttt{check\_lags.py} exhaustively compares the path count of
+Lemma~\ref{lem:color} with direct enumeration for $1\le L\le8$
+and $1\le r\le L+1$. There are $44$ comparisons. The formula for
+$u$ is checked against direct search for all $1\le M\le32$ and
+$1\le d\le3M(M+1)$, a total of $35{,}904$ checks. The program
+also constructs finite binary examples with the two targets $0,1$.
+It scans every starting time before the last of seven blocks for
+the next mismatch at the indicated lag.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+Gap $M$ & Lags $m$ & Largest lag & $L$ & $H(m)$ &
+Max delay & Tests\\
+\midrule
+1&1&1&12&50&10&144\\
+2&5&13&17&210&25&3,060\\
+3&25&25&23&564&95&41,400\\
+4&6&2,003&18&740&103&12,960\\
+5&13&377&20&1,230&304&46,800\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+\phantomsection\label{nt:ic514}The delay is the least nonnegative $h$ at which the letters at $s+h$
+and $s+h+d$ differ. The maximum is over the indicated finite sample.
+A test here is one start and lag. The table uses fixed random choices
+for reproducibility, with unused sites set to zero.
+
+\head{Constraints at multiple scales.}
+\texttt{check\_columns.py} first compares a sparse search for failed
+tests to a literal scan on $3{,}936$ small configurations. It checks
+all $46{,}230$ assignments of distinct labels to $r$ of $r+1$
+positions for $2\le r\le7$. Finally it builds $396$ deliberately
+violating finite configurations with shifted supports. The repair
+preserved every specified local window and removed every failure in
+\phantomsection\label{nt:ic526}these examples. These checks isolate \eqref{eq:test}, using $q_n=31^n$ with the short
+patterns described in the code. Once $q_n$ exceeds the support span
+plus $n$, all larger scales pass automatically.
+
+\head{Long lists of words.}
+\texttt{check\_changes.py} compares sparse and literal counts on
+$3{,}072$ small cases, exercises the two failure mechanisms separately
+and checks $560$ repairs with the spacings of Appendix~\ref{system}.
+It tests periodic truncations, insertions, distinct phases and the
+boundary term in \eqref{eq:uniformrigid}.
+
+\head{The two small alphabets.}
+\texttt{check\_triples.py} verifies the lower example on binary words
+and the complete finite list in Appendix~\ref{rem}. In addition it
+checks rational choices in each infinite range on selected inputs,
+including gaps above $10^{18}$. The infinite ranges are proved
+algebraically in Appendix~\ref{ranges}.
+
+\clearpage
+\section*{Open problems}\label{ic:open}
+
+These questions describe where the arguments stop.
+
+\head{1. Is the additive error bounded?}
+For a fixed alphabet size $q$, does
+$w_q(k)=2\log_q k+O_q(1)$ hold?
+The difference construction gives a constant additive loss in the
+lower bound. The upper count charges each new collision separately
+and spends a factor comparable to the window length.
+
+\head{2. Two or three letters?}
+\phantomsection\label{nt:ic557}Does $w_n(n)=2$ for every $n\ge4$? The estimate
+\eqref{eq:countbound} for length two reaches only $n^2/4$ lags.
+A set of $n$ offsets can have $\binom{n}{2}$ distinct positive
+differences. Using their common origin in an offset set could be
+important here.
+
+\head{3. How fast must the scale deteriorate?}
+\phantomsection\label{nt:ic564}In $X_\infty$ let $d_k(h)$ be the supremum of the scales at which
+$\bigcup_{a=0}^h T^a C$ is distributionally scrambled of order $k$
+for some dense $C$. What is its asymptotic size? The proof in
+Appendix~\ref{bounded} uses a single pulse of period greater than
+$k(h+1)$. The upper bound in \eqref{eq:uniformrigid} comes from
+a lag $q_n\le h$ and can be much larger. Counting changes at that
+lag gives no control of intervening offsets.
+
+\head{4. Is the rigidity bound sharp?}
+For each $k\ge3$, what is the infimum of $\delta_\mu$ over ergodic
+measures of compact systems failing $\Plag_k(\eta)$ for every
+$\eta>0$? Proposition~\ref{prop:obstruct} counts all pairs by a
+union bound. It does not measure the overlaps among the near-return
+events, or how often a lag occurs more than once.
+
+\head{5. Can uniform continuity be weakened?}
+In a bounded complete separable space with a continuous surjection
+and a fixed point, does specification alone imply the full
+distributional conclusion? The finite construction gives a uniform
+bound on the delay of a witness. Passing from that witness to a
+scale at the initial time uses uniform continuity of the finitely
+many iterates in \eqref{eq:lambda}. On a noncompact space the
+trajectory segments can range over points with different moduli.
+
+\appendix
+\clearpage\section{One-time separation and invariant Cantor sets}\label{fusion}
+
+\phantomsection\label{nt:ic591}For $k\ge2$ write $\Plag_k(\eta)$ for the following assertion.
+\phantomsection\label{nt:ic592}For every $0\le a_1<\cdots<a_k$ there is $z\in X$ with
+\begin{equation}\label{eq:P}
+        \min_{i<j}d(T^{a_i}z,T^{a_j}z)\ge\eta .
+\end{equation}
+When $T$ is onto we can equivalently impose $a_1=0$.
+The importance of a common $\eta$ is visible in the following
+argument, which also explains the obstruction in our examples.
+
+\begin{lemma}\label{lem:necessary}
+An infinite invariant set scrambled of order $k$ at scale $\delta>0$
+contains a point with all forward iterates distinct. It implies
+$\Plag_k(\eta)$ for $0<\eta<\delta$. On a compact space it also
+implies existence of a fixed point.
+\end{lemma}
+\begin{proof}
+Any two distinct points extend to a tuple of $k$ distinct points.
+Two different periodic points have a positive minimum distance
+under simultaneous iteration. Thus at most one periodic point belongs
+to the set. If every point were eventually periodic, invariance would
+make every orbit eventually equal to the same fixed point, precluding
+separation. For a point $x$ with distinct iterates apply scrambling
+to $T^{a_1}x,\ldots,T^{a_k}x$ and shift $x$ forward to a separating
+time. For the last claim extend $x,Tx$ to a tuple and take a convergent
+subsequence of $T^t x$ along times when $d(T^t x,T^{t+1}x)$ tends
+to zero. Continuity makes the limit fixed.
+\end{proof}
+
+\begin{proposition}\label{prop:build}
+\phantomsection\label{nt:ic620}Suppose $T$ is transitive with a fixed point $p$ and satisfies
+$\Plag_k(\eta_k)$ for $2\le k\le b$, where $2\le b\le\infty$.
+There is one dense invariant uniformly chaotic set scrambled of
+each of those orders at scale $\eta_k/2$.
+\end{proposition}
+
+\head{A device for simultaneous choices.}
+We use transitivity with positive hitting times. A nontrivial transitive
+system with a fixed point has no isolated point. Otherwise the open
+singleton returns to itself, and its finite orbit must be dense, which
+is incompatible with the fixed point. Also there is a point $w$ with
+every forward tail dense. Indeed, for a countable base of nonempty
+opens $V$ each $\bigcup_{t\ge0}T^{-t}V$ is dense and open, so Baire's
+theorem gives a dense orbit. Perfectness makes all its tails dense.
+
+\clearpage\subsection{A finite family of open requirements}\label{seed}
+
+\phantomsection\label{nt:ic637}Suppose we have finitely many nonempty open sets $U_i$, indexed by
+a set $I$. A refinement replaces each by an open set with nonempty
+closure contained in the previous set. We may restrict the sets as much
+as needed after finitely many strict conditions hold at chosen points.
+All the inequalities will then hold for every choice from the new
+closures. The following three operations take place at arbitrarily
+large times.
+
+\head{Return.}
+\phantomsection\label{nt:ic646}Choose a common dense orbit $w$ and times $b_i$ with
+\phantomsection\label{nt:ic647}$y_i=T^{b_i}w\in U_i$. Choose $t$ as large as desired with
+$T^t w$ so close to $w$ that $d(T^t y_i,y_i)<\varepsilon$ for every
+$i$. This uses continuity of the finitely many $T^{b_i}$. If return
+is required for finitely many images $T^a y_i$, include $b_i+a$
+in the continuity requirement. Refine around the points $y_i$.
+
+\head{Proximity.}
+Choose the same sort of representatives, and use a late visit of
+$w$ to a neighborhood of $p$. Since $T^a p=p$, at that time all the
+selected images of all the representatives are within
+$\varepsilon/3$ of $p$. Refine again. This gives small diameter,
+uniformly on the union of the selected images.
+
+\head{Separation.}
+\phantomsection\label{nt:ic661}Fix $k$ distinct labels $(i_\ell,a_\ell)$, $1\le\ell\le k$, where
+$i_\ell\in I$ and $a_\ell\in\Nzero$. Several labels may use the same
+index. Choose $y_i=T^{b_i}w\in U_i$ with the $b_i$ spaced more than
+$\max_\ell a_\ell$ apart. All the numbers $b_{i_\ell}+a_\ell$
+are now different. Apply \eqref{eq:P} to these numbers and take
+\phantomsection\label{nt:ic666}$T^t w$ sufficiently near the resulting $z$. By continuity,
+\[
+  \min_{\ell<j}d(T^{t+a_\ell}y_{i_\ell},
+                  T^{t+a_j}y_{i_j})>\eta_k/2.
+\]
+Refine around the representatives. We can even require the inequality
+when the representative of a repeated index is chosen separately
+for each occurrence. This follows by openness in the product, using
+the intersection of finitely many neighborhoods of the same point.
+
+\head{Why repeated indices matter.}
+A pair $x,T^a x$ from an invariant set comes from one initial point.
+Treating only labels in distinct open sets would therefore leave
+some of the required pairs uncontrolled.
+
+\clearpage\subsection{Passing to the limit}\label{pass}
+
+\begin{proof}[Proof of Proposition~\ref{prop:build}]
+\phantomsection\label{nt:ic684}Enumerate a countable base of nonempty open sets $V_1,V_2,\ldots$.
+At stage $s$ introduce a new root in $V_s$, and give every existing
+open set two children. More explicitly, choose a fresh point in $V_s$
+and two points in each previous open set, all distinct. Perfectness
+allows these choices even if $V_s$ meets an earlier open set.
+Choose neighborhoods with pairwise disjoint closures in the required
+parents, of diameter below $2^{-s}$. These are the current sets.
+
+Apply the return and proximity operations for all current sets and
+all offsets $0\le a\le s$, with tolerance $1/s$ and times at least
+$s$. Next perform the separation operation for every tuple of distinct
+labels of length $2\le k\le\min(b,s)$ with offsets in $[0,s]$.
+There are only finitely many operations. Each retains all earlier
+conditions by shrinking. Children at the next stage are chosen in
+the resulting opens.
+
+\phantomsection\label{nt:ic700}Let $C_j$ be the set of limits along all branches starting at the
+$j$th root. Nested closed sets of vanishing diameter give one point
+per branch, and disjoint siblings give a homeomorphism from $\oz^\N$.
+Two distinct points from the roots lie in distinct current sets from
+some stage onward. To see that all the images are embedded and
+\phantomsection\label{nt:ic705}disjoint, take two distinct pairs $(x,a),(y,b')$ with $x,y$ branch
+limits and $a,b'\in\Nzero$. They receive distinct labels at all large
+stages, including when $x=y$ but $a\ne b'$. Their image points are
+separated at a later time, so $T^a x\ne T^{b'}y$.
+
+\phantomsection\label{nt:ic710}Put
+\[
+        K_j=\bigcup_{i=1}^j\ \bigcup_{a=0}^j T^a C_i,
+        \qquad S=\bigcup_{j\ge1}K_j .
+\]
+Each $K_j$ is a finite disjoint union of Cantor sets and is itself
+a Cantor set. The union is forward invariant, and $C_j\subset V_j$
+gives density. For $s\ge j$ the return and proximity requirements
+apply to all of $K_j$, giving \eqref{eq:rec}--\eqref{eq:prox}.
+Any fixed tuple of distinct points in $S$ has distinct labels at
+every sufficiently large stage. It therefore has the required
+separating times tending to infinity.
+\end{proof}
+
+Only completeness, a countable base and the availability of the
+three operations were used in taking limits. We will keep the return
+operation and strengthen the last two to cover entire time intervals.
+
+\clearpage\section{Two forms of tracing}\label{glue}
+
+We use a bounded complete metric and a countable base. In the
+noncompact variant of this section and Appendices~\ref{twoclocks}
+and~\ref{schedules}, assume also that $T$ is uniformly continuous.
+Here are the two requirements on the dynamics.
+
+\head{Separated targets.}
+\phantomsection\label{nt:ic736}There exist closed sets $E_0,E_1$ at distance $\rho>0$ and an integer
+$M\ge1$ such that any finite assignment of labels $0,1$ to nonnegative
+times at mutual distances at least $M$ is realized by one point.
+A label $i$ at time $t$ means $T^t x\in E_i$.
+
+\head{Starting inside an open set.}
+\phantomsection\label{nt:ic742}For every nonempty open $U$ and every $\varepsilon>0$ there is $J$
+\phantomsection\label{nt:ic743}such that for all $m\ge J$, all $H\ge0$ and every $z\in X$ some
+$x\in U$ satisfies
+\begin{equation}\label{eq:tracing}
+      d(T^{m+t}x,T^t z)<\varepsilon
+      \qquad(0\le t\le H).
+\end{equation}
+In particular the wait does not depend on the length of the segment.
+
+\begin{lemma}\label{lem:both}
+Both requirements hold for an exact system and for a surjective
+system with specification. Either system is mixing.
+\end{lemma}
+
+\begin{proof}
+For exactness, applying the definition to a proper nonempty open set
+\phantomsection\label{nt:ic758}shows that $T$ is onto. Therefore $T^m U=X$ for all large $m$,
+giving \eqref{eq:tracing} with equality of the two orbit segments.
+\phantomsection\label{nt:ic760}Choose nonempty open sets $W_i$ with closures a positive distance
+\phantomsection\label{nt:ic761}apart. Use $E_i=\overline{W_i}$ and take $M$ large enough that
+$T^m W_i=X$ for both $i$ and every $m\ge M$. Starting with a point
+in the last $W_i$, choose preimages at each preceding prescribed time
+in its requested open set. Surjectivity supplies any further initial
+preimage.
+
+For specification we follow \cite[Section 3.3]{LLX}.
+\phantomsection\label{nt:ic768}At each accuracy $\varepsilon>0$ there is $M_\varepsilon$ so that
+\phantomsection\label{nt:ic769}finite lists of intervals $[a_j,b_j]$ with $a_1=0$ and
+$a_{j+1}-b_j\ge M_\varepsilon$ can be traced. For any $z_j$ a single
+$x$ then satisfies
+\[
+                d(T^t x,T^t z_j)<\varepsilon
+                \qquad(a_j\le t\le b_j).
+\]
+Increasing the gap by one absorbs a strict gap convention. Extra
+intervals at the end can be added if a minimum list size is stipulated.
+
+\clearpage
+Surjectivity allows prescription of any starting point for each
+interval by taking a preimage of order $a_j$. A list starting later
+than zero can be translated back to zero, realized there and lifted
+back by surjectivity. Singleton intervals at a sufficiently small
+fixed accuracy around two distinct points give the first requirement,
+using disjoint closed balls with a positive gap. For the second, use
+a singleton at zero with an accuracy small enough to start in $U$
+and then the prescribed segment at $m$. Finally, \eqref{eq:tracing}
+with $H=0$ gives mixing by taking $z$ in a target open set and
+$\varepsilon$ small enough.
+\end{proof}
+
+\subsection{Why surjectivity appears}\label{onto}
+
+If $X$ is compact and $T$ admits a dense set of recurrent points,
+then $T(X)=X$. Indeed, the closed image contains the positive orbit
+of every point and hence every limit of that orbit. Thus the
+conclusion of Question 3.21 already forces surjectivity on a compact
+space.
+
+\phantomsection\label{nt:ic800}With the absolute-time convention above, let $T(x)=0$ on $[0,1]$.
+This map satisfies specification by taking $x=z_1$. Every point agrees
+with every prescribed orbit at all positive times. The map has a fixed
+point and has no scrambled pair. The convention using
+$T^{t-a_j}z_j$ instead of $T^t z_j$ excludes this example. On compact
+spaces that version forces surjectivity, since an arbitrary point
+can be approximated to any accuracy by an image at a positive time.
+
+\begin{center}
+\begin{tikzpicture}[x=.57cm,y=1cm,txt]
+\draw[flow] (-.6,0)--(21,0);
+\foreach \x in {0,6,12,18} {
+   \draw[navy] (\x,-.09)--(\x,.09);
+   \node[below] at (\x,-.13) {\(\x\)};
+}
+\fill[sea] (0,0) circle (3pt);
+\fill[rust] (6,0) circle (3pt);
+\draw[sea,line width=5pt] (12,0)--(18,0);
+\node[above] at (0,.22) {$U$};
+\node[above] at (6,.22) {$E_1$};
+\node[above] at (15,.22) {prescribed orbit segment};
+\draw[navy,dashed] (6,-.7)--(6,-1);
+\node[below] at (6,-1) {arbitrary start via a preimage of order six};
+\end{tikzpicture}
+\end{center}
+\figline{fig:absolute}{Absolute time and segment starts. At a later
+interval the point to be traced at its left endpoint must be supplied
+at that iterate. Onto maps permit any such choice.}
+
+For exact maps only the two open sets in the first requirement need
+a common waiting time. We never assume that exactness gives
+specification at every accuracy for arbitrary lists of orbit segments.
+
+\clearpage\section{Separating many lags with a short delay}\label{twoclocks}
+
+\phantomsection\label{nt:ic835}Suppose the separated-target requirement holds with parameters
+$M,\rho$. Write
+\[
+ P=M(M+1),\qquad
+ L(m)=\left\lceil\frac{\log(24m)}{\log(4/3)}\right\rceil,
+ \qquad H(m)=(2L(m)+1)P.
+\]
+\phantomsection\label{nt:ic842}A \emph{lag} is a positive integer. We first prove a statement about
+binary sequences. All logarithms are natural.
+
+\begin{lemma}\label{lem:color}
+\phantomsection\label{nt:ic846}Let $R$ be a nonempty list of at most $m$ positive integers.
+\phantomsection\label{nt:ic847}There is a binary word $(w_i)_{i\ge0}$ such that, for every
+$r\in R$ and every $j\ge0$, there is an $i\in[jL,(j+1)L)$ with
+\[
+                 w_i=0,\qquad w_{i+r}=1,
+                  \qquad L=L(m).
+\]
+\end{lemma}
+\begin{proof}
+\phantomsection\label{nt:ic855}Use independent fair bits. For fixed $(j,r)$ take the $L$ directed
+edges $i\to i+r$ with initial vertices in the indicated block.
+They form disjoint directed paths, since every vertex has at most
+one predecessor and one successor and the edges point to the right.
+\phantomsection\label{nt:ic859}Along a path of $s$ edges, avoiding $01$ means the word is
+nonincreasing. There are $s+2$ such words. For $s\ge1$,
+\[
+           \frac{s+2}{2^{s+1}}\le (3/4)^s,
+\]
+by equality at $s=1$ and comparison of successive ratios.
+Independence across paths bounds the probability of failure for
+$(j,r)$ by $(3/4)^L$. This calculation covers overlapping blocks.
+
+\phantomsection\label{nt:ic868}The variables of one event lie in two intervals of length $L$.
+For any other fixed $r'$, each interval meets at most two blocks
+of the aligned grid of length $L$ and at most two of the grid
+translated by $r'$. Hence the closed dependency neighborhood has
+size at most $8m$, counting the event itself. In any finite subfamily
+the symmetric local lemma applies because
+\[
+           e\,8m(3/4)^L\le e/3<1.
+\]
+No event in that subfamily need occur. All requirements are closed
+conditions on the compact product $\oz^{\Nzero}$, so they hold
+together for some word.
+\end{proof}
+
+For clarity we give the finite probability argument on the next page.
+The independence required there is independence of an event from
+the joint collection of events with disjoint variable sets.
+
+\clearpage\subsection{The finite probability bound}\label{probability}
+
+\phantomsection\label{nt:ic888}Let events $A_v$ each have probability at most $p$ and suppose their
+dependency graph has closed neighborhoods of size at most $D\ge2$.
+\phantomsection\label{nt:ic890}Assume $epD\le1$. Put $x=1/D$. Then
+$p\le x(1-x)^{D-1}$, since
+$(1-1/D)^{D-1}\ge e^{-1}$. This is the symmetric form of the
+Lov\'asz local lemma \cite{EL}. Here is the short proof in the
+form used above.
+
+\phantomsection\label{nt:ic896}For $v\notin B$, condition on avoidance of the events indexed by
+$B$. By induction on $|B|$ the conditional probability of $A_v$ is
+at most $x$. Indeed, split $B$ into its neighbors $C$ of $v$ and its
+remaining elements $F$. The probability conditioned only on avoidance
+in $F$ is at most $p$ by independence. For $C\ne\varnothing$, applying
+the induction hypothesis one neighbor at a time bounds the conditional
+probability of avoiding $C$, given avoidance of $F$, below by
+$(1-x)^{|C|}$. Division gives the desired estimate. If $C$ is empty
+independence suffices. The conditioning events have positive probability
+by the same induction, starting with the empty set. Multiplying the
+avoidance bounds proves positive probability of simultaneous avoidance.
+
+\begin{center}
+\begin{tikzpicture}[x=.85cm,y=1cm,txt]
+\foreach \i in {0,...,12}{
+ \node[text=navy!80,font=\footnotesize] at (\i,1.54){\i};
+}
+\foreach \i in {0,...,8}{
+ \pgfmathtruncatemacro{\j}{\i+4}
+ \pgfmathtruncatemacro{\r}{mod(\i,4)}
+ \draw[flow,draw=sea] (\i,{1.2-.48*\r})--(\j,{1.2-.48*\r});
+}
+\foreach \i in {0,...,12}{
+ \pgfmathtruncatemacro{\r}{mod(\i,4)}
+ \fill[navy] (\i,{1.2-.48*\r}) circle(2.3pt);
+}
+\draw[rust,line width=1pt] (0,1.87)--(8,1.87);
+\node[text=rust,above] at (4,1.89){nine starting positions};
+\draw[sea,line width=1pt] (4,-.68)--(12,-.68);
+\node[text=sea,below] at (8,-.7){nine translated positions};
+\end{tikzpicture}
+\end{center}
+\figline{fig:paths}{An overlapping event with nine edges and displacement
+four. The path lengths are $3,2,2,2$. Exactly $5\cdot4^3$ of the
+$2^{13}$ assignments avoid $01$ on all edges. The edges in a path
+need no independence assumption.}
+
+The two intervals can be arbitrarily far apart. Only the number of
+other intervals that intersect one of them enters the bound.
+
+\clearpage\subsection{Coprime spacings}\label{clocks}
+
+\phantomsection\label{nt:ic938}Divide the time axis into cells $[iP,(i+1)P)$. In a cell marked
+$0$, prescribe $E_0$ at all its multiples of $M$. In a cell marked
+$1$, prescribe $E_1$ at all its multiples of $M+1$. Even across a
+cell boundary the gap is at least $M$, since the last prescribed site
+is at least $M$ positions before that boundary.
+
+\phantomsection\label{nt:ic944}Given a lag $d\ge1$, set $a=\lceil P/d\rceil$ and $b=ad$. Then
+\[
+           1\le a\le P,\qquad b\ge P,\qquad (a-1)d<P .
+\]
+\phantomsection\label{nt:ic948}There is a unique $u\in\{0,M,\ldots,P-M\}$ for which $u+b$ is
+divisible by $M+1$. In fact $u=M(b\bmod(M+1))$ since
+\phantomsection\label{nt:ic950}$M\equiv-1\pmod{M+1}$. Write $u+b=rP+v$ with $0\le v<P$.
+Then $r\ge1$ and $v$ is divisible by $M+1$. If
+\phantomsection\label{nt:ic952}$w_i=0$ and $w_{i+r}=1$, the prescribed sites at times
+$t=iP+u$ and $t+b=(i+r)P+v$ have images at distance at least
+$\rho$. The triangle inequality along
+\phantomsection\label{nt:ic955}$t,t+d,\ldots,t+ad$ gives some $0\le j<a$ with
+\begin{equation}\label{eq:witness}
+        d_X(T^{t+jd}x,T^{t+(j+1)d}x)\ge\rho/a\ge\rho/P .
+\end{equation}
+Here $d_X$ denotes the metric $d$ to distinguish it from the lag.
+
+\begin{center}
+\begin{tikzpicture}[x=.49cm,y=1cm,txt]
+\fill[sky] (0,-.36) rectangle (12,.35);
+\fill[mint] (12,-.36) rectangle (24,.35);
+\foreach \x in {0,3,6,9}{
+ \fill[navy] (\x,0) circle (2.6pt);
+ \node[below,font=\footnotesize] at (\x,-.37){\x};
+}
+\foreach \x in {12,16,20}{
+ \fill[sea] (\x,0) circle (2.6pt);
+ \node[below,font=\footnotesize] at (\x,-.37){\x};
+}
+\draw[navy,dashed] (12,-.86)--(12,1.37);
+\foreach \x in {6,13,20}{\fill[rust] (\x,.78) circle (2.6pt);}
+\draw[rust,line width=1pt] (6,.78)--(20,.78);
+\draw[rust,dashed] (6,.78)--(6,0) (20,.78)--(20,0);
+\node[text=rust,above] at (9.5,.8){$+7$};
+\node[text=rust,above] at (16.5,.8){$+7$};
+\node[below] at (6,-.88){label $0$};
+\node[below] at (18,-.88){label $1$};
+\end{tikzpicture}
+\end{center}
+\figline{fig:slots}{Here $M=3$, $P=12$ and the lag is $7$.
+The path from $6$ to $20$ already has separated endpoints.
+At least one of its two jumps witnesses separation.}
+
+Here $a=2$, $b=14$, $u=6$, $r=1$ and $v=8$. The middle
+site at time $13$ is free. Its value cannot make both jumps small.
+
+\clearpage\subsection{From a delayed witness to separation at every time}\label{delay}
+
+\begin{proposition}\label{prop:lag}
+\phantomsection\label{nt:ic993}For every set $\calD$ of $m$ positive lags and every horizon $B\ge0$
+there exists $x\in X$ such that for all $d\in\calD$ and all $0\le s\le B$
+there is an integer $h\in[0,H(m))$ with
+\begin{equation}\label{eq:delayed}
+ d_X(T^{s+h}x,T^{s+h+d}x)\ge \rho/P .
+\end{equation}
+If $X$ is compact one $x$ works for all $s\ge0$.
+\end{proposition}
+\begin{proof}
+For each $d$ form the displacement $r$ in Appendix~\ref{clocks}.
+Apply Lemma~\ref{lem:color} to the resulting list and use its labels
+to prescribe targets. Only finitely many are needed for a given $B$.
+Indeed, for a start $s$ use the first aligned block of $L=L(m)$
+cells whose left endpoint is at least $s$. There is a pair of the
+required labels starting in that block. Its first site lies in
+$[s,s+2LP)$. The witness in \eqref{eq:witness} comes less than $P$
+sites later. Thus $h<(2L+1)P$. The second site of every pair used is
+at most $B+2LP+\max_{d\in\calD}d+P$, by $ad<d+P$.
+All the prescribed sites respect the gap. In the compact case the
+closed requirements \eqref{eq:delayed}, each a finite union of closed
+conditions, have the finite intersection property.
+\end{proof}
+
+\phantomsection\label{nt:ic1016}By uniform continuity of $T^h$ for $0\le h<H(m)$, choose
+$\lambda_m>0$ so that
+\begin{equation}\label{eq:lambda}
+ d_X(u,v)<\lambda_m\quad\Longrightarrow\quad
+ \max_{0\le h<H(m)}d_X(T^h u,T^h v)<\rho/P .
+\end{equation}
+The contrapositive applied to \eqref{eq:delayed} gives separation
+by $\lambda_m$ at \emph{every} starting time $s$. We may use the
+same constant for any nonempty list of at most $m$ lags, since
+\phantomsection\label{nt:ic1025}$H$ is nondecreasing. If $T$ has Lipschitz constant $C\ge1$, take
+\[
+                \lambda_m=(\rho/P)\, C^{-H(m)} .
+\]
+In particular the dependence on the number of lags is polynomial.
+
+\phantomsection\label{nt:ic1031}Given $k$ distinct shifts $b_i\ge0$, apply the proposition to their
+positive differences with horizon $B+\max_i b_i$. It follows that some
+$z$ satisfies
+\begin{equation}\label{eq:fullwindows}
+ \min_{i<j}d_X(T^{s+b_i}z,T^{s+b_j}z)\ge\lambda_{\binom{k}{2}}
+       \qquad (0\le s\le B).
+\end{equation}
+
+\clearpage\section{Observation schedules and mean chaos}\label{schedules}
+
+\phantomsection\label{nt:ic1041}Let $g\colon\N\to[1,\infty)$ be nondecreasing, unbounded and
+satisfy $g(N)\le N$. A schedule $A$ is an infinite subset of $\Nzero$.
+\phantomsection\label{nt:ic1043}Write $A(N)=|A\cap[0,N)|$ and put
+\[
+   \calS_g=\left\{A:\liminf_{N\to\infty}\frac{A(N)}{g(N)}>0\right\}.
+\]
+\phantomsection\label{nt:ic1047}For a set of good times $G$ use the relative upper density
+$\limsup_N |G\cap A\cap[0,N)|/A(N)$, ignoring the finitely many
+zero denominators. This agrees with upper density in the increasing
+enumeration of $A$. We use these densities in \eqref{eq:dc} to define
+scrambling along $A$.
+
+\begin{lemma}\label{lem:gauge}
+\phantomsection\label{nt:ic1054}The relative upper density of $G$ is one along every $A\in\calS_g$
+if and only if, with $B=\Nzero\setminus G$,
+\[
+             \liminf_{N\to\infty} B(N)/g(N)=0 .
+\]
+\end{lemma}
+\begin{proof}
+The displayed condition gives a subsequence on which the fraction
+of bad observations tends to zero for every such $A$. Conversely,
+if the lower limit is positive, choose $A=B$. It is infinite and
+belongs to $\calS_g$, and it has no good observations.
+\end{proof}
+
+\begin{theorem}\label{th:schedules}
+Assume that $T$ has a fixed point, is uniformly continuous on a
+bounded complete separable metric space with at least two points,
+and satisfies both requirements of Appendix~\ref{glue}. Given any
+\phantomsection\label{nt:ic1071}countable list of functions $g$ as above, there is a dense invariant
+uniformly mean chaotic set $S$ satisfying \eqref{eq:dc} for all
+orders $k\ge2$ on the full time axis and along every schedule in
+every listed family, with
+$\delta_k=\lambda_{\binom{k}{2}}/2$.
+\end{theorem}
+
+For example $g(N)=N$ permits all schedules of positive lower density.
+A countable collection of individual schedules is included by using
+$g(N)=\max(1,A(N))$ for each. The countability restriction is meaningful.
+If all infinite schedules were allowed, one could take just the
+separating times of a fixed tuple and preclude proximity along that
+schedule.
+
+\clearpage\subsection{Long intervals chosen after the waiting time}\label{domination}
+
+\begin{proof}[Proof of Theorem~\ref{th:schedules}]
+Use the construction in Appendices~\ref{seed}--\ref{pass} with the
+original return operation. Mixing follows from \eqref{eq:tracing},
+so the preliminary topological facts used there apply. At stage $s$,
+include $g(N)=N$ and the first $s$ functions of the given list.
+Use the following two replacements for proximity and separation.
+
+\head{Uniform proximity.}
+\phantomsection\label{nt:ic1095}For the current finite family of opens take a common wait $J\ge s$
+from \eqref{eq:tracing} at accuracy $1/(4s)$. Now choose $N>J$
+large enough that
+\begin{equation}\label{eq:dom}
+                 J/g(N)<1/s
+\end{equation}
+for every function currently included. In each open trace the
+fixed point simultaneously from time $J$ through time $N+s$.
+After shrinking the opens, the images at times $t\in[J,N)$ of all
+the current sets and their shifts by $0,\ldots,s$ lie within
+$1/(3s)$ of the fixed point. Every $K_j$ with $j\le s$ therefore
+has diameter less than $1/s$ at those times.
+
+\head{Separation.}
+\phantomsection\label{nt:ic1109}For each label tuple of length $k$, use a new application of
+\eqref{eq:tracing} with accuracy $\lambda/8$,
+$\lambda=\lambda_{\binom{k}{2}}$. Assign to each participating
+index $i$ a distinct multiple $c_i$ of $s+1$ in $\Nzero$. The
+\phantomsection\label{nt:ic1113}offsets $b_\ell=c_{i_\ell}+a_\ell$ are distinct. Choose $J,N$ as
+above after any previous refinements. Use \eqref{eq:fullwindows}
+with $B=N$ and those offsets. In open set $U_i$ trace the orbit
+of $T^{c_i}z$ from time $J$ through $N+s$. At times $J\le t<N$,
+the shifted representatives $T^{t+a_\ell}y_{i_\ell}$ are within
+$\lambda/8$ of $T^{t-J+b_\ell}z$. The pairwise distances are at
+least $3\lambda/4$. Shrink so they remain strictly greater than
+$\lambda/2$ at every one of these finitely many times.
+
+For a fixed tuple, scale and listed function the number of bad
+times before $N$ is at most $J$ along the corresponding sequence
+of stages. Thus \eqref{eq:dom} and Lemma~\ref{lem:gauge} give both
+parts of \eqref{eq:dc}. On the uniform proximity intervals, the
+mean diameter of $K_j$ is at most
+$(J/N)\diam X+1/s$ for every $s\ge j$. This proves
+\eqref{eq:mean} and completes the construction.
+\end{proof}
+
+Theorem~\ref{th:main} follows from Lemma~\ref{lem:both} and
+\eqref{eq:lambda}, since $H(\binom{k}{2})=O_M(\log k)$.
+
+\clearpage\section{What finite-order mixing guarantees}\label{mix}
+
+\begin{lemma}\label{lem:clusters}
+\phantomsection\label{nt:ic1137}Suppose $T$ is topologically mixing of order $r$ on a nontrivial
+compact metric space. For $2\le k\le r$ there is an $\eta_k>0$ such
+that $\Plag_k(\eta_k)$ holds.
+\end{lemma}
+\begin{proof}
+Mixing of order $r$ gives every smaller order by adding copies of
+$X$ at later times. In particular $T$ is onto, since $T(X)$ is
+closed and every nonempty open set is hit at large times. We may
+therefore begin offset lists at zero.
+
+Suppose the claim fails. For each $n$ choose $k$ offsets for which
+every orbit has two of the indicated images at distance below $1/n$.
+By successively extracting subsequences, each of the $k-1$ adjacent
+gaps is either constant or tends to infinity. Separate the list into
+consecutive groups at the diverging gaps. Relative offsets within
+each group are now fixed.
+
+There is an orbit with all forward images distinct. Indeed, mixing
+excludes a finite space of size greater than one and provides a dense
+orbit. Take disjoint finite segments of that orbit, one per group,
+\phantomsection\label{nt:ic1157}each long enough for the group's relative offsets. The $k$ marked
+points have a positive minimum distance $a$. Small open neighborhoods
+of the segment starts ensure that \emph{any} choice there retains
+minimum distance greater than $a/2$ among the marked images.
+The group starts in the original lists have successive gaps tending
+to infinity. Hence for all sufficiently large $n$ an orbit visits
+the indicated neighborhoods at precisely these starts by mixing of
+the order equal to the number of groups. One group needs only its
+single neighborhood. This contradicts the choice of the lists.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=.55cm,y=1cm,txt]
+\foreach \x/\y in {0/4,10/11,19/22} {
+ \fill[sky] (\x-.5,-.23) rectangle (\y+.5,.23);
+}
+\foreach \x in {0,1,4,10,11,19,22} {\fill[navy] (\x,0) circle(2.4pt);}
+\draw[flow] (5,.38)--(9,.38);
+\draw[flow] (12,.38)--(18,.38);
+\node[above] at (7,.41){$\to\infty$};
+\node[above] at (15,.41){$\to\infty$};
+\node[below] at (2,-.28){$0,1,4$};
+\node[below] at (10.5,-.28){$0,1$};
+\node[below] at (20.5,-.28){$0,3$};
+\end{tikzpicture}
+\end{center}
+\figline{fig:groups}{Seven offsets with three groups. The labels give
+relative offsets within the groups. For this subsequence only
+three-fold mixing is needed.}
+
+With a fixed point, Proposition~\ref{prop:build} now gives a single
+set with all the positive conclusions through order $r$.
+
+\clearpage\subsection{A family of binary systems}\label{system}
+
+\phantomsection\label{nt:ic1192}Fix $r\in\{2,3,\ldots\}\cup\{\infty\}$. On the two-sided shift
+$\Sigma=\oz^\Z$ let $(Tx)_i=x_{i+1}$. For unequal sequences use
+\phantomsection\label{nt:ic1194}$d(x,y)=2^{-\min\{|i|:x_i\ne y_i\}}$. A length-$n$ word at $i$ is
+\phantomsection\label{nt:ic1195}$x[i,i+n)$. Define
+\[
+ m_n=\begin{cases}r & (r<\infty),\\ n+2 & (r=\infty),\end{cases}
+ \quad B_n=2^{n+1}m_n,\quad
+ q_1=100,\qquad q_{n+1}=100(B_n+2m_n+1)q_n .
+\]
+\phantomsection\label{nt:ic1201}For every $n\ge1$ and $i\in\Z$, write $W_j=x[i+jq_n,i+jq_n+n)$.
+Impose the following requirements.
+\begin{align}
+ &W_0,\ldots,W_r\text{ include two equal words}
+                          &&(r<\infty),\label{eq:test}\\
+ &\#\{0\le j<B_n:W_j\ne W_{j+1}\}\le 2m_n-1
+                          &&(\text{all }r).\label{eq:changes}
+\end{align}
+The first test limits the number of distinct words. The second counts
+changes between successive words in a longer list. Its purpose is to
+control frequencies uniformly over the entire space.
+
+\phantomsection\label{nt:ic1213}Let $F_r$ consist of the configurations with finite support passing
+all applicable tests. The support is the set of positions with a $1$.
+Put $X_r=\overline{F_r}$. The tests are clopen at each fixed $i,n$,
+so they hold on $X_r$. Every nonempty relative cylinder has a
+representative of finite support. Both shifts preserve $F_r$, and
+the shift restricts to a homeomorphism of $X_r$. The zero configuration
+is fixed. Every configuration with a single $1$ belongs to $F_r$,
+since $q_n>n$, so the list has at most one nonzero word and at most
+two changes.
+
+\head{Failure at order $r+1$ when $r$ is finite.}
+\phantomsection\label{nt:ic1224}At scale $n=2h+1$ take offsets $0,q_n,\ldots,rq_n$. Test
+\eqref{eq:test} at $i=-h$ makes two shifted sequences agree on
+$[-h,h]$. Thus for every $x\in X_r$
+\[
+ \min_{0\le a<b\le r} d(T^{a q_n}x,T^{b q_n}x)
+                    \le 2^{-(h+1)} .
+\]
+Letting $h$ tend to infinity contradicts \eqref{eq:P} at every
+positive scale for $k=r+1$. For $k>r+1$, append further distinct
+offsets. Lemma~\ref{lem:necessary} excludes invariant scrambling
+at these orders. Lemma~\ref{lem:clusters} rules out mixing of order
+$r+1$.
+
+\clearpage\subsection{Locating a failed test}\label{locate}
+
+\phantomsection\label{nt:ic1239}First suppose $r<\infty$. Choose $r$ nonempty cylinders in $X_r$
+\phantomsection\label{nt:ic1240}and representatives $x^{(1)},\ldots,x^{(r)}\in F_r$. Take $R$ so
+large that all their supports and all coordinates specified by
+the cylinders lie in $[-R,R]$. For positions
+\phantomsection\label{nt:ic1243}$0=t_1<t_2<\ldots<t_r$, first place the translated representatives
+at $t_j$, with zeros elsewhere. Denote the result by $y$.
+Take successive gaps greater than $2R$.
+
+\phantomsection\label{nt:ic1247}For a scale $n$ write $Q=q_n$ and $D_n=6R+2n$. Fix $n_0\ge2$
+large enough that for $n\ge n_0$,
+\begin{align}
+ Q&>D_n+n, \label{eq:ch1}\\
+ Q-D_n&> B_{n-1}q_{n-1}+n, \label{eq:ch2}\\
+ q_{n+1}-(n+1)&>(B_n+2r)Q+D_n. \label{eq:ch3}
+\end{align}
+\phantomsection\label{nt:ic1254}This is possible by the recursion for the spacings. Make each gap
+among the $t_j$ greater than $2R+B_{n_0}q_{n_0}+n_0$.
+Every test of scale $n<n_0$ now sees at most one copy and passes.
+
+If $y$ passes every test we have placed the cylinders. Otherwise
+choose one failed test at a scale $n\ge n_0$, starting at $i$.
+For either test there must be at least $r$ nonzero words. For
+\eqref{eq:test} this follows from distinctness. For
+\eqref{eq:changes}, a nonzero word accounts for at most two
+changes and a failure has at least $2r$ changes.
+
+By \eqref{eq:ch1}, one support meets at most one test window.
+\phantomsection\label{nt:ic1266}Consequently all $r$ supports meet windows, and these windows are
+distinct. Their indices in order are $e_1<\cdots<e_r$. We have
+\[
+     -R\le t_j-(i+e_j Q)\le n-1+R .
+\]
+\phantomsection\label{nt:ic1271}Subtract the first such relation. With $c_j=e_j-e_1$ we have
+\begin{equation}\label{eq:align}
+        t_j=t_1+c_jQ+h_j,\qquad
+        0=c_1<\cdots<c_r\le B_n,\qquad |h_j|\le 2R+n .
+\end{equation}
+This uses only the selected failure. No uniqueness of its scale
+is needed. Regard the translated copies as local patterns in columns
+whose origins are $t_1+cQ$ for $c\in\Z$. The common local interval
+\phantomsection\label{nt:ic1279}$J=[-3R-n,3R+n]$ has diameter $D_n$ and contains
+$h_j+[-R,R]$ for every $j$.
+
+\clearpage\subsection{Repairing the configuration}\label{repair}
+
+\phantomsection\label{nt:ic1284}Place symbol $A_j$ in column $c_j$, where $A_j$ is a copy of
+$x^{(j)}$ translated by $h_j$ in local coordinates. Fill each gap
+between prescribed columns with the preceding symbol. Extend
+the first and last symbols by $r$ further columns on their respective
+sides. Give all other columns the all-zero symbol. To convert back
+to a binary configuration, write each symbol on its translate of $J$
+and put zeros elsewhere. These intervals are disjoint by
+\eqref{eq:ch1}. By \eqref{eq:align}, all prescribed cylinder
+coordinates retain their required values.
+
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=1cm,txt]
+\foreach \j in {-3,...,6}{
+  \draw[navy!30] (\j-.45,1.15) rectangle (\j+.45,1.85);
+  \draw[navy!30] (\j-.45,-.15) rectangle (\j+.45,.55);
+}
+\foreach \u/\l in {0/A,1/B,3/C}{
+ \fill[sky] (\u-.42,1.18) rectangle (\u+.42,1.82);
+ \node at (\u,1.5){$\l$};
+}
+\foreach \u/\l in {-3/A,-2/A,-1/A,0/A,1/B,2/B,3/C,4/C,5/C,6/C}{
+ \fill[mint] (\u-.42,-.12) rectangle (\u+.42,.52);
+ \node at (\u,.2){$\l$};
+}
+\foreach \u in {-3,-2,-1,2,4,5,6}{\node[navy!60] at (\u,1.5){$0$};}
+\draw[rust,line width=.9pt] (-.48,1.11) rectangle (3.48,1.89);
+\draw[flow] (1.5,1.03)--(1.5,.63);
+\node[anchor=east] at (-3.65,1.5){first attempt};
+\node[anchor=east] at (-3.65,.2){after filling};
+\end{tikzpicture}
+\end{center}
+\figline{fig:repair}{For $r=3$ the four distinct patterns $A,B,0,C$
+can cause failure. Filling the formerly empty position
+with $B$ forces a repetition. Zeros extend beyond
+both ends of the diagram.}
+
+\head{The same scale.}
+Every $r+1$ consecutive column symbols have a repetition. A block
+inside the filled range uses at most $r$ symbols. A block meeting
+the exterior has either at least two exterior zeros or at least
+two occurrences of the repeated end symbol. By \eqref{eq:ch1} each
+length-$n$ window meets at most one translate of $J$. Windows at
+spacing $Q$ either miss all such intervals or see the same relative
+part of consecutive columns, including identical padding by zeros.
+Equal symbols give equal tested words. In the entire column sequence
+there are at most $r-1$ changes between prescribed symbols and
+two changes at the ends. Since $r+1\le2r-1$, \eqref{eq:changes}
+holds as well.
+
+\head{Smaller and larger scales.}
+\phantomsection\label{nt:ic1334}A test at scale $\ell<n$ spans at most $B_{n-1}q_{n-1}+n$ sites in
+diameter, less than the gap between column intervals by
+\eqref{eq:ch2}. It sees at most one legal copy. For $\ell>n$ the
+entire support has diameter at most $(B_n+2r)Q+D_n<q_\ell-\ell$ by
+\eqref{eq:ch3} and monotonicity. At most one test window sees a
+nonzero site. The configuration thus belongs to $F_r$.
+
+This proves mixing of order $r$. The positive and negative scrambling
+claims in Theorem~\ref{th:hierarchy} follow. We turn to the all-orders case.
+
+
+\clearpage\subsection{All orders and dense periodic points}\label{infinite}
+
+\phantomsection\label{nt:ic1347}For $X_\infty$, take any $k\ge2$ cylinders with representatives
+supported in $[-R,R]$ as before. Choose $n_0$ so that $q_n>2R+n$
+and $2m_n-1\ge2k$ for $n\ge n_0$. At gaps greater than
+$2R+B_{n_0}q_{n_0}+n_0$ simply place the $k$ copies with zeros
+elsewhere. Below scale $n_0$ each test sees at most one copy.
+For $n\ge n_0$ each copy meets at most one window, and $k$ nonzero
+words produce at most $2k$ changes. Thus $X_\infty$ is mixing of
+every finite order. Lemma~\ref{lem:clusters} and
+Proposition~\ref{prop:build} give one invariant set with ordinary
+scrambling at positive scales of all orders.
+
+\head{Periodic points.}
+\phantomsection\label{nt:ic1359}Take $f\in F_\infty$ supported in $[-R,R]$, including in this interval
+\phantomsection\label{nt:ic1360}the coordinates specifying a desired cylinder. Choose $j\ge2$ so
+large that
+\[
+                 q_j>2R+B_{j-1}q_{j-1}+j .
+\]
+Repeat $f$ on the translates of $[-R,R]$ by multiples of $p=q_j$,
+placing zeros elsewhere. Call this periodic sequence $z$. We must
+show $z\in X_\infty$ because that space was defined by closure.
+
+\phantomsection\label{nt:ic1369}Take only the copies with indices $-a,\ldots,a$, for any positive
+integer $a$. For $n<j$, a test meets at most one copy. For $n\ge j$,
+$p$ divides $q_n$. The truncated point is $z$ on one interval
+and zero outside. Along a list of test windows, the words of windows
+contained in that interval are identical. Windows outside have
+the all-zero word. At most one window crosses each endpoint, since
+$q_n>n$. Thus there are at most four changes, two per endpoint.
+This covers even a window containing both endpoints. The truncated
+point belongs to $F_\infty$. Letting $a\to\infty$ proves the claim
+and density of periodic points.
+
+\begin{center}
+\begin{tikzpicture}[x=.95cm,y=1cm,txt]
+ \fill[mint] (2.12,-.32) rectangle (8.48,.35);
+ \draw[navy] (-.49,0)--(11.5,0);
+ \foreach \j/\s in {0/0,1/0,2/U,3/A,4/A,5/A,6/A,7/A,8/V,9/0,10/0,11/0}{
+   \draw[fill=white,rounded corners=1pt,draw=navy] (\j-.32,-.18) rectangle (\j+.32,.2);
+   \node at (\j,0){$\s$};
+ }
+ \foreach \j in {1.5,2.5,7.5,8.5}{
+   \draw[->,rust,thick] (\j,-.58)--(\j,-.11);
+ }
+ \node[above] at (5.3,.42){one finite interval of a periodic sequence};
+\end{tikzpicture}
+\end{center}
+\phantomsection\label{nt:ic1394}\figline{fig:period}{The four possible changes. The two boundary
+words $U,V$ may differ from the interior word $A$ and from zero.
+If any coincide, the number of changes can only decrease.}
+
+\clearpage\subsection{Separation with bounded offsets}\label{bounded}
+
+We prove the positive distributional assertion for $X_\infty$.
+A useful feature of the construction is that a long periodic stretch
+can start after a wait independent of its length.
+
+\head{Insertion of a periodic segment.}
+\phantomsection\label{nt:ic1405}Let $U$ be a relative cylinder with representative $f\in F_\infty$
+supported on $[-R,R]$, chosen to include its specified coordinates
+\phantomsection\label{nt:ic1407}in that interval. Let $z$ have one $1$ in each period $p=q_j$, with
+any phase. We may take $j\ge2$. For any interval $[u,v]$ far enough
+to the right of $[-R,R]$, put $z$ there, retain $f$ and put zero
+elsewhere. The resulting point belongs to $F_\infty$.
+
+To check this, first consider the truncated periodic piece alone.
+For $n<j$ the test span is shorter than $p$, so at most one
+window is nonzero. For $n\ge j$ the four-change argument of
+Figure~\ref{fig:period} applies. Now choose $n_0\ge j$ so large
+that $q_n>2R+n$ and $2m_n-1\ge6$ for all $n\ge n_0$. Take
+$u>R+B_{n_0}q_{n_0}+n_0$. Smaller tests cannot meet both pieces.
+At the larger scales, superimposing $f$ changes at most one word
+and hence adds at most two changes. This proves the assertion,
+including uniformity in $v$ and in the phase.
+
+\head{The Cantor construction.}
+Use Appendices~\ref{seed}--\ref{pass}, taking relative cylinders.
+Keep the return operation. For proximity, take finite-support
+representatives. They approach the zero point under forward iteration,
+so after a common wait they trace zero to any prescribed accuracy
+for any required duration. Choose the right endpoint as in
+\eqref{eq:dom} and shrink the cylinders on this finite interval.
+
+\phantomsection\label{nt:ic1430}For a tuple of $k$ distinct labels let $h$ be its largest shift.
+Use the least $p=q_j$, $j\ge2$, with $p>k(h+1)$. Number the
+distinct participating indices from $0$ to at most $k-1$.
+Insert for index $i$ the sequence $T^{i(h+1)}z$, where $z$ has
+\phantomsection\label{nt:ic1434}its ones exactly at multiples of $p$. After a common admissible
+wait $J$, choose $N$ by \eqref{eq:dom}. Insert on $[J,N+h+p]$,
+then fix those coordinates by refinement. For $J\le t<N$ the
+labels see distinct phases modulo $p$, since their additional
+shifts lie in $[0,h]$. Their words of length $p$ are all different,
+so the pairwise distances are at least $2^{-(p-1)}$.
+\clearpage
+\phantomsection\label{nt:ic1441}Let $C$ be the union of the root Cantor sets $C_i$. The limiting
+argument in Appendix~\ref{pass} gives injective, mutually disjoint
+shifted copies and a dense invariant union $S$. The return and
+proximity operations give uniform mean chaos on $S$ just as in
+Appendix~\ref{domination}. The separation estimate works for the
+same families of schedules by Lemma~\ref{lem:gauge}. For any fixed
+\phantomsection\label{nt:ic1447}$k,h$ one can use $\delta_{k,h}=2^{-p}$ for all tuples with shifts
+bounded by $h$, since the chosen $p$ is nondecreasing in $h$.
+Consequently each individual tuple in $S$ has a positive scale.
+The set $S_0=C$ is already dense.
+
+\subsection{A common sequence of rigid times}\label{uniformrigidity}
+
+Return to any of the examples, including $X_\infty$.
+\phantomsection\label{nt:ic1455}For $n\ge1$ put $e_n=2^{-\lceil n/2\rceil}$ and define
+\[
+       F_{x,n}(t)=\ind_{\{d(T^tx,T^{t+q_n}x)>e_n\}} .
+\]
+Equal words of length $n$ starting $\lfloor n/2\rfloor$ coordinates
+to the left of two sites force the two shifts to have distance
+at most $e_n$. Thus \eqref{eq:changes} gives for every $t$
+\[
+                \sum_{j=0}^{B_n-1} F_{x,n}(t+j q_n)\le 2m_n-1 .
+\]
+\phantomsection\label{nt:ic1465}Summing over any interval $I$ of $N$ consecutive integers yields
+\begin{equation}\label{eq:uniformrigid}
+   \frac1N\sum_{t\in I} F_{x,n}(t)
+   \le \frac{2m_n-1}{B_n}+\frac{(B_n-1)q_n}{2N}.
+\end{equation}
+Indeed, replacing $I+j q_n$ by $I$ costs at most $j q_n$ in the
+sum, and we average over $j$. The limiting upper bound is less than
+$2^{-n}$, uniformly in the starting point of $I$ and in $x$.
+
+Given $\delta>0$, choose $n$ with $e_n<\delta$. An infinite invariant
+set satisfying \eqref{eq:dc} at order $k$ has a point $x$ with
+distinct iterates by Lemma~\ref{lem:necessary}. Extend the pair
+$x,T^{q_n}x$ to a tuple of $k$ distinct points in the set.
+The times with all distances greater than $\delta$ have upper
+density at most $(2m_n-1)/B_n$. This contradicts \eqref{eq:dc}.
+
+\phantomsection\label{nt:ic1481}Integrating the pointwise sum over $j$ against any invariant
+probability $\mu$ gives
+\phantomsection\label{nt:ic1483}$\mu\{d(x,T^{q_n}x)>e_n\}\le (2m_n-1)/B_n$. Hence
+$f\circ T^{q_n}\to f$ in $L^1(\mu)$ for every continuous $f$,
+by uniform continuity. Approximation of indicators and invariance
+\phantomsection\label{nt:ic1486}give $\mu(E\mathbin{\triangle}T^{-q_n}E)\to0$ for each Borel $E$.
+This is rigidity along the same $q_n$ for all such measures.
+The entropy claim follows in Appendix~\ref{entropy}.
+
+\clearpage\section{The obstruction forces partial rigidity}\label{rigidity}
+
+\phantomsection\label{nt:ic1492}Let $\mu$ be an ergodic invariant probability measure for a compact
+system. Its partial rigidity coefficient is the supremum of
+$\alpha\in[0,1]$ for which some sequence $h_i\to\infty$ satisfies
+\begin{equation}\label{eq:rigidity}
+  \liminf_i\mu(E\cap T^{-h_i}E)\ge\alpha\mu(E)
+               \quad\text{for every Borel set }E.
+\end{equation}
+\phantomsection\label{nt:ic1499}Denote it by $\delta_\mu$. We give the metric calculation that
+connects this invariant to the finite-order obstruction.
+
+\begin{lemma}\label{lem:diag}
+\phantomsection\label{nt:ic1503}With $A_h(u)=\{x:d(x,T^h x)\le u\}$ one has
+\[
+        \delta_\mu=\lim_{u\downarrow0}\sup_{h\ge1}\mu(A_h(u)).
+\]
+\end{lemma}
+\begin{proof}
+Partition the space into finitely many Borel sets of diameter at
+most $u$. Summing \eqref{eq:rigidity} over the parts shows that the
+right side is at least $\delta_\mu$. For the reverse direction let
+\phantomsection\label{nt:ic1512}the right side be $a$ and choose $u_i\downarrow0$ and $h_i\ge1$
+with $\mu(A_{h_i}(u_i))\to a$. We can assume $a>0$.
+
+\phantomsection\label{nt:ic1515}If a fixed lag occurs infinitely often, $\mu(\operatorname{Fix}T^h)>0$
+for that lag. This forward-invariant set has measure one by ergodicity.
+Multiples of $h$ then give coefficient one. Otherwise pass to a
+\phantomsection\label{nt:ic1518}subsequence with $h_i\to\infty$. The measures
+\[
+                \nu_i=(\mathrm{id},T^{h_i})_*\mu
+\]
+have a weakly convergent subsequence by compactness, with limit
+$\nu$. Both marginals of $\nu$ equal $\mu$, and $\nu$ is invariant
+under $T\times T$. Every closed neighborhood
+$\{(x,y):d(x,y)\le u\}$, $u>0$, has $\nu$-mass at least $a$ by
+the closed-set bound for weak convergence. Thus the diagonal has
+mass $b\ge a$.
+
+The diagonal is forward invariant, hence invariant modulo $\nu$.
+The first marginal of the normalized diagonal restriction is an
+invariant probability dominated by $\mu/b$. Ergodicity forces it to
+be $\mu$, by extremality of $\mu$ among invariant probabilities.
+Consequently $\nu(E\times E)\ge b\mu(E)$. For every Borel $E$, the
+marginal identities give $\nu_i(E\times E)\to\nu(E\times E)$ by
+\phantomsection\label{nt:ic1535}approximating $\ind_E$ in $L^1(\mu)$ by continuous functions taking
+values in $[0,1]$ and using their products. This proves
+\eqref{eq:rigidity} for $b$ along the same subsequence for every $E$.
+\end{proof}
+
+\clearpage\subsection{A bound at each order}\label{entropy}
+
+\begin{proposition}\label{prop:obstruct}
+\phantomsection\label{nt:ic1543}Let $k\ge2$ and $m=\binom{k}{2}$. If there is no $\eta>0$ with
+$\Plag_k(\eta)$, then every ergodic invariant probability satisfies
+$\delta_\mu\ge 1/m$. In the other direction, if an ergodic measure
+has $\delta_\mu<1/m$, then at a sufficiently small uniform scale
+$u>0$ every list of $k$ distinct offsets has a positive-measure
+set of separating points. The lower bound for their measure is
+independent of the offsets.
+\end{proposition}
+\begin{proof}
+For every fixed offset list $a_1<\cdots<a_k$, invariance and a
+union bound yield
+\begin{align*}
+ \mu\{x:\min_{i<j}d(T^{a_i}x,T^{a_j}x)\le u\}
+ &\le \sum_{i<j}\mu(A_{a_j-a_i}(u))\\
+ &\le m\sup_{h\ge1}\mu(A_h(u)).
+\end{align*}
+If separation fails at all scales then for each $u$ there is a list
+for which the left side is one. Apply Lemma~\ref{lem:diag}. If
+$\delta_\mu<1/m$ choose $u$ so that the last expression is strictly
+less than one. Its distance from one gives the required lower bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:entropy} and completion of
+Theorems~\ref{th:hierarchy} and~\ref{th:alldist}]
+Positive topological entropy gives an ergodic measure of positive
+entropy by the variational principle and ergodic decomposition
+\cite{Walters}. Such a measure has $\delta_\mu=0$ by
+\cite[Theorem 2.13]{BKOR}. For clarity, an argument for the
+positive-entropy implication, valid also for endomorphisms, follows
+on the next page. Proposition~\ref{prop:obstruct} supplies
+$\Plag_k(\eta_k)$ for every $k$, and
+Proposition~\ref{prop:build} gives one set for all orders.
+
+In $X_r$ for finite $r$, the repeated words alone show failure at $k=r+1$. Hence every
+ergodic measure on $X_r$ has
+\[
+                    \delta_\mu\ge\frac{2}{r(r+1)}.
+\]
+In fact Appendix~\ref{uniformrigidity} gives $\delta_\mu=1$ in
+all our examples, including $X_\infty$. No such measure has positive
+entropy. The same variational principle gives zero topological entropy.
+\end{proof}
+
+The general bound still applies if one drops the change restriction
+\eqref{eq:changes} in the finite-order construction. In that case
+the mixing proof needs only the first test.
+This also explains the role of a uniform constant in the examples.
+The obstructing offsets depend on the requested scale, while the
+bound on $\delta_\mu$ is independent of it.
+
+\clearpage\subsection{Repeated blocks and prediction}\label{predict}
+
+Here is a second route from positive entropy to the one-time
+separation estimate. It avoids any assumption that the underlying
+transformation is invertible.
+
+Choose a finite Borel partition of positive entropy rate under an
+ergodic invariant probability $\mu$. Extend its stationary name
+\phantomsection\label{nt:ic1601}process to a two-sided stationary ergodic process $(Z_j)_{j\in\Z}$.
+For example take the stationary extension given by the finite block
+distributions. Ergodicity passes to this extension because every
+invariant event can be approximated by finite-coordinate events and
+these approximations can be shifted into nonnegative coordinates,
+so the event is measurable modulo null sets in the one-sided factor.
+
+\phantomsection\label{nt:ic1608}Let $\mathcal F_j$ be the strict past generated by $Z_i$, $i<j$.
+\phantomsection\label{nt:ic1609}For each $L$ let $p_{j,L}$ denote the conditional probability,
+given $\mathcal F_j$, evaluated at the realized word
+\phantomsection\label{nt:ic1611}$(Z_j,\ldots,Z_{j+L-1})$. By the chain rule,
+\[
+     -\log p_{j,L}
+      =\sum_{i=j}^{j+L-1} -\log\Pr(Z_i\mid\mathcal F_i)
+                        \quad\text{almost surely},
+\]
+where the conditional probabilities in the sum are evaluated at
+the realized letters. Their mean information is the entropy rate.
+Indeed, conditioning on longer finite pasts gives the rate by the
+entropy chain rule, and the conditional probability vectors converge
+to those for the whole past by martingale convergence. The entropy
+of a finite probability vector is bounded and continuous.
+\phantomsection\label{nt:ic1623}The ergodic theorem therefore gives $p_{0,L}\to0$ almost surely.
+
+\phantomsection\label{nt:ic1625}Every $\mathcal F_j$-measurable word predictor of length $L$ succeeds
+with probability at most
+\begin{equation}\label{eq:pred}
+           \varepsilon+\Pr\{p_{0,L}>\varepsilon\}.
+\end{equation}
+Indeed, on pasts for which the proposed word has conditional
+probability at most $\varepsilon$, its success contributes at most
+$\varepsilon$. Other successes put the realized mass above
+$\varepsilon$, and stationarity removes $j$.
+
+For any $h\ge1$, equality of the length-$L$ words at $0$ and $h$
+predicts the latter from the strict past at $h$. Repeat
+$Z_0,\ldots,Z_{h-1}$ periodically and take the first $L$ letters.
+The prediction rule works also when $h<L$. Thus the probability
+of equality tends to zero uniformly in $h$ by \eqref{eq:pred}.
+
+Finally choose disjoint compact cores of the finitely many
+length-$L$ name atoms in $X$ leaving total mass below $\varepsilon$.
+At a scale smaller than the minimum distance between nonempty
+distinct cores, proximity forces equal names except on a set of
+measure at most $2\varepsilon$. First take $L$ large and then the
+scale small to obtain the zero limit of Lemma~\ref{lem:diag}.
+
+\clearpage\section{From full shifts to window inequalities}\label{symbolproof}
+
+\begin{proof}[Proof of the scale formula in Theorem~\ref{th:scale}]
+We first show that the integer in \eqref{eq:window} is finite.
+\phantomsection\label{nt:ic1652}Let $D$ be a set of $m$ positive lags. Count the length-$s$ words
+satisfying the inequalities for $D$ whenever the two length-$L$
+\phantomsection\label{nt:ic1654}blocks fit. Let $C_s$ be this count, with $C_0=1$. For $s\ge L$,
+\begin{equation}\label{eq:count}
+                  C_s\ge q C_{s-1}-m C_{s-L}.
+\end{equation}
+A newly created violation must end at the last letter. Once its lag
+\phantomsection\label{nt:ic1659}$d$ and the prefix of length $s-L$ are fixed, there is at most one
+possible suffix. Append its letters in order, copying from $d$
+positions earlier. This also works when $d<L$. If there are too
+few preceding positions that lag creates no violation.
+
+\phantomsection\label{nt:ic1664}For $L\ge2$ put $z=q(1-1/L)$. If
+\begin{equation}\label{eq:countbound}
+             m\le \frac{q^L(L-1)^{L-1}}{L^L},
+\end{equation}
+then $C_s\ge z C_{s-1}$ by induction. The small lengths are automatic
+and \eqref{eq:count} gives the ratio bound
+$q-m z^{1-L}\ge z$ thereafter. Compactness gives an infinite word.
+In particular \eqref{eq:countbound} holds for all sufficiently large
+$L$ with $m=\binom{k}{2}$.
+
+\phantomsection\label{nt:ic1674}Write $W=w_q(k)$. For the lower guarantee on scales, repeat the
+construction of Theorem~\ref{th:schedules} on the full shift. This shift
+is exact, since each nonempty cylinder maps onto the whole space
+after its last specified coordinate. It has a constant fixed point.
+\phantomsection\label{nt:ic1678}For a tuple of labels write $u_\ell=c_{i_\ell}+a_\ell$ for the offsets
+called $b_\ell$ in Appendix~\ref{domination}. Use a word satisfying
+\eqref{eq:window} for $A=\{u_\ell\}$.
+Then at each translate all $k$ length-$W$ blocks are different.
+When tracing the shifted word, use accuracy strictly below
+\phantomsection\label{nt:ic1683}$b_{W-1}$, with the metric sequence of Section~\ref{mainbinary}. This keeps
+every such block unchanged. The finite conditions that the blocks
+be distinct are clopen and survive the refinements. Thus at all
+separating times the distances are at least $b_{W-1}$. This works
+for all smaller strict thresholds at once.
+
+Conversely, suppose an infinite invariant set satisfies
+\eqref{eq:dc} at scale $\delta\ge b_{W-1}$. For $W=1$ this is
+impossible by the diameter. For $W>1$ choose a point with distinct
+iterates by Lemma~\ref{lem:necessary}. Apply \eqref{eq:dc} to any
+$k$ offsets $A$ on its orbit. On the good times all length-$(W-1)$
+blocks at those offsets are distinct.
+
+\clearpage
+Upper density one gives arbitrarily long runs of consecutive
+good times. Otherwise each interval of a fixed length would miss a
+\phantomsection\label{nt:ic1699}good time. For a run beginning at $t$ of length at least $N+\max A$,
+shift the word to $t+\max A$. For every $d=v-u\in\Delta A$ and
+$0\le s<N$, use the good time $t+\max A+s-u$ and the pair $u,v$.
+This gives \eqref{eq:window} for the shifted word on the first $N$
+starts with length $W-1$. Let $N$ tend to infinity and use compactness.
+The result contradicts minimality of $W$, since $A$ was arbitrary.
+\end{proof}
+
+\subsection{Counting bounds and small alphabets}\label{counts}
+
+\phantomsection\label{nt:ic1709}For a lower bound, let $v=\lfloor k/2\rfloor$ and use the $2v$
+offsets
+\[
+        0,1,\ldots,v,\qquad 2v,3v,\ldots,v^2 ,
+\]
+where the second list is empty for $v=1$. Add one offset when $k$
+is odd. Every integer from $1$ through $v^2$ is $jv-i$ with
+\phantomsection\label{nt:ic1716}$1\le j\le v$ and $0\le i<v$. Hence the $v^2+1$ windows beginning
+\phantomsection\label{nt:ic1717}at $0,\ldots,v^2$ are all distinct. In particular
+\[
+        \log_q(v^2+1)\le w_q(k)
+        \le\min\{L\ge2:q^L\ge3L\tbinom{k}{2}\}.
+\]
+The right inequality follows from
+\phantomsection\label{nt:ic1723}$(1-1/L)^{L-1}\ge e^{-1}>1/3$ in \eqref{eq:countbound}.
+\phantomsection\label{nt:ic1724}Taking $L$ to be the ceiling of
+$2\log_q k+\log_q\log(k+1)+C_q$ with $C_q$ sufficiently large
+proves the asserted asymptotic.
+
+For $k=q=n\ge3$ the choice $L=3$ in \eqref{eq:countbound} suffices,
+since $27(n-1)\le8n^2$. The lower bound of two follows from the
+offsets in Section~\ref{context}. A pair requires only one letter
+of separation, by alternating two symbols in successive constant
+blocks of length equal to the lag. For $k=3$ there are at most three
+different lags, so on four or more symbols one can choose each letter
+different from all letters at those earlier distances.
+
+For three offsets on two symbols, the lags $1,3,4$ from $0,1,4$
+preclude length two. Begin with both letters and successively append
+either letter, retaining a word exactly when its last two-letter
+block differs from those starting $1,3,4$ positions earlier whenever
+present. At lengths $5,6,7,8$ the counts are $10,6,2,0$.
+The two words at length seven are $0010100$ and its complement.
+It remains to supply the two upper bounds for triples.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,txt]
+\tikzset{word/.style={draw=navy!55,rounded corners=2pt,fill=sky,
+   inner sep=3pt,font=\small\ttfamily},term/.style={word,fill=peach,draw=rust}}
+\foreach \i/\s in {0/00101,1/00110,2/01010,3/01011,4/01100}{
+   \node[word] (a\i) at ({2.3*\i},0) {\s};
+}
+\node[word] (b0) at (-.6,-.85) {001010};
+\node[word] (b1) at (1.25,-.85) {001011};
+\node[word] (b2) at (4.6,-.85) {010100};
+\node[word,fill=mint] (c) at (4.4,-1.76) {0010100};
+\node[term] (d0) at (8.48,-1.30) {00101000};
+\node[term] (d1) at (8.48,-2.18) {00101001};
+\foreach \a/\b in {a0/b0,a0/b1,a2/b2,b0/c}{\draw[flow] (\a)--(\b);}
+\draw[flow,rust] (c)--(d0);
+\draw[flow,rust] (c)--(d1);
+\node[anchor=west,text=rust] at (9.58,-1.30){lag $1$};
+\node[anchor=west,text=rust] at (9.58,-2.18){lag $3$};
+\end{tikzpicture}
+\end{center}
+\figline{fig:binarytree}{Appending a bit with lags $1,3,4$. The
+first row lists the legal length-five words starting with zero.
+Only one branch reaches length seven. Both children repeat an
+earlier two-letter window at the displayed lag. Complementation
+gives all remaining words.}
+
+\clearpage\subsection{Rotation words for triples}\label{rotation}
+
+\phantomsection\label{nt:ic1772}Three offsets have positive differences $a,c,a+c$, where
+$1\le a\le c$ after exchanging the adjacent gaps if necessary.
+\phantomsection\label{nt:ic1774}For $q=2,3$ we will use a window of length $5-q$. Put
+\[
+           x_i=\lfloor q\{i\theta\}\rfloor,\qquad
+           0<\theta\le\tfrac12 ,
+\]
+where braces denote fractional part. The endpoints of the partition
+\phantomsection\label{nt:ic1780}for a window beginning at phase $y$ are
+\[
+       j/q-\ell\theta\pmod 1,\qquad
+       0\le j<q,\qquad 0\le\ell<5-q .
+\]
+Each word occupies at most one half-open arc. Indeed its first letter
+restricts the phase to an interval of length $1/q$. Within this
+interval each later letter partitions it into at most two subintervals
+with different symbols, since adjacent endpoints have spacing $1/q$.
+Intersecting these interval restrictions proves the claim.
+
+\phantomsection\label{nt:ic1791}Write $\|u\|$ for distance to the nearest integer. The maximum arc
+lengths for these two partitions are
+\begin{align*}
+ G_2(\theta)&=\max\{u,1/2-2u\},
+      &u&=\min(\theta,1/2-\theta),\\
+ G_3(\theta)&=\max\{v,1/3-v\},
+      &v&=\theta-\lfloor3\theta\rfloor/3 .
+\end{align*}
+For the first formula work modulo $1/2$ and reflect if necessary,
+leaving the three endpoints $0,u,2u$. For the second work modulo
+$1/3$ with two endpoints. Thus a sufficient condition is
+\begin{equation}\label{eq:angles}
+       \min\{\|a\theta\|,\|c\theta\|,\|(a+c)\theta\|\}
+                 \ge G_q(\theta).
+\end{equation}
+Equality is allowed because the arcs are half-open.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,txt]
+\foreach \s/\labela in {0/{two symbols},6.7/{three symbols}}{
+ \begin{scope}[xshift=\s cm]
+ \draw[navy!80,line width=.8pt] (0,0) circle(1.05);
+ \foreach \i in {0,...,5}{
+   \draw[navy] ({60*\i}:0.96)--({60*\i}:1.14);
+ }
+ \node[below] at (0,-1.74){\labela};
+ \end{scope}
+}
+\foreach \i/\t in {0/000,1/001,2/011,3/111,4/110,5/100}{
+ \node[text=sea,font=\small\ttfamily] at ({30+60*\i}:1.5){\t};
+}
+\begin{scope}[xshift=6.7cm]
+\foreach \i/\t in {0/00,1/01,2/11,3/12,4/22,5/20}{
+ \node[text=sea,font=\small\ttfamily] at ({30+60*\i}:1.48){\t};
+}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\figline{fig:circle}{Both partitions have six equal arcs at
+$\theta=1/6$. The phase increases counterclockwise from the right.
+The labels are the successive windows.}
+
+\clearpage\subsection{Three ranges of gap pairs}\label{ranges}
+
+We verify \eqref{eq:angles} for all but a finite list of gap pairs.
+\phantomsection\label{nt:ic1836}The two alphabets may use different angles. Write $h=c-a$.
+
+\head{Range I. Suppose $c\ge\max(4a,12)$.}
+\phantomsection\label{nt:ic1839}For the binary alphabet take $I_2=[1/8,3/8]$, and for the ternary
+\phantomsection\label{nt:ic1840}alphabet take $I_3=[1/12,1/4]$. On $I_q$ we have $G_q\le1/4$.
+When $a\ge2$, the interval $aI_q$ contains an integer translate of
+$[1/4,1/2]$ or $[1/2,3/4]$. For $a\ge8$ this follows from length at
+least $5/4$. For $a=2,\ldots,7$ respectively, valid left endpoints
+are
+\[
+\begin{array}{c|cccccc}
+a&2&3&4&5&6&7\\ \hline
+q=2&1/4&1/2&1/2&5/4&5/4&5/4\\
+q=3&1/4&1/4&1/2&1/2&1/2&5/4 .
+\end{array}
+\]
+On the corresponding interval of angles, $c\theta$ ranges over an
+interval of length at least one. Require its residue to be $1/4$ for
+the first type and $3/4$ for the second. This gives \eqref{eq:angles}.
+For $a=1$ use $[1/4,3/8]$ in the binary case and $[5/12,1/2]$ in the
+ternary case. On either interval choose $c\theta\equiv1/4\pmod1$.
+
+\head{Range II. Suppose $a\ge24$ and $h\ge16$.}
+\phantomsection\label{nt:ic1859}On $I=[1/6-1/(2a),1/6+1/a]$ both gap bounds are at most
+$g=1/6+1/a$. The interval $aI$ has length $3/2$ and contains
+\phantomsection\label{nt:ic1861}$p+[g,1-2g]$ for an integer $p$. As $t=a\theta-p$ runs over
+$[g,1-2g]$ consider the intervals
+\[
+                  [c\theta+t+g-1,\ c\theta-g].
+\]
+These are nonempty, and their union is an interval by continuity
+of their endpoints. Its length is
+\[
+ (1+c/a)(1-3g)= (2+h/a)(1/2-3/a)\ge1,
+\]
+\phantomsection\label{nt:ic1871}since $h(a-6)\ge12a$. The union therefore contains an integer $z$.
+For the corresponding $\theta$, the numbers $t$ and $c\theta-z$ are
+at least $g$ and their sum is at most $1-g$. This is
+\eqref{eq:angles}.
+
+\head{Range III. Suppose $a\ge109$ and $0\le h\le15$.}
+\phantomsection\label{nt:ic1877}Let $\sigma=1$ for $h\bmod6\in\{0,1,2\}$ and $\sigma=-1$ otherwise.
+Put $b=a-\sigma$ and take $\theta=\lceil b/6\rceil/b=1/6+\varepsilon$.
+Then $0\le\varepsilon<1/108$, $G_2=G_3=\theta$ and
+$a\theta\equiv\sigma\theta\pmod1$.
+
+\clearpage
+The other two angles, modulo one, are $(h+\sigma)\theta$ and
+\phantomsection\label{nt:ic1884}$(h+2\sigma)\theta$. The multipliers $j$ are in $[1,17]$ with
+residues in $\{1,2,3,4\}$ modulo six. Therefore
+\[
+      \theta\le\{j/6\}+j\varepsilon\le
+      4/6+17\varepsilon\le1-\theta .
+\]
+The last inequality uses $18\varepsilon\le1/6$. This proves
+\eqref{eq:angles} on Range III.
+
+\subsection{The finite remainder}\label{rem}
+
+There are $2{,}200$ remaining pairs. For each alphabet we check
+\phantomsection\label{nt:ic1896}angles $\theta=t/B$, with $2\le B\le53$ and $1\le t\le B/2$.
+All tests use integer arithmetic. Here is full pseudocode for
+the finite part of the proof. Each loop includes its integer endpoints.
+
+\begin{small}
+\begin{verbatim}
+for q in {2,3}:
+    for a from 1 to 108:
+        for c from a to max(4*a,12)-1:
+            if a >= 24 and c-a >= 16: continue
+            found = false
+            for B from 2 to 53:
+                for t from 1 to floor(B/2):
+                    if q == 2:
+                        U = min(2*t,B-2*t)
+                        H = max(U,B-2*U)
+                    else:
+                        U = (3*t) mod B
+                        H = max(U,B-U)
+                    if for every d in {a,c,a+c}:
+                           H <= q*min((d*t) mod B, B-((d*t) mod B)):
+                        found = true
+            assert found
+\end{verbatim}
+\end{small}
+
+\phantomsection\label{nt:ic1922}Here $H=qB G_q(t/B)$. The largest first successful denominator is
+$31$ in the binary case and $53$ in the ternary case. The companion
+program \texttt{check\_triples.py} additionally compares the actual
+windows for both orders of the gaps at all $B$ starts of the
+periodic word. Both checks passed on the entire indicated range.
+For example the pair $(105,108)$ admits $9/53$ in the ternary case.
+This completes the proof of Theorem~\ref{th:scale}.
+
+\clearpage
+\section*{Data and software availability}
+The four verification programs use the Python standard library.
+The \href{https://github.com/yspennstate/invariant-chaos-finite-orders}{preprint repository}
+includes the source, the finite check outputs and a separate proof audit.
+The examples are constructed explicitly. No empirical data are used.
+The research used Math Brain~\cite{MathBrainRepo,MathBrainPaper}; its method is described at \url{https://github.com/yspennstate/math-brain-public}.
+The Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This work was done with over a hundred AI agents, OpenAI Codex and Claude (Anthropic), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}. The Brain held the earlier arguments, the calculations and the objections raised in the
+audits, so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research
+Council (ERC) under the European Union's Horizon Europe research and
+innovation program (grant agreement No.~101041711). It was also supported
+by the Simons Foundation as part of the Collaboration on the Mathematical
+and Scientific Foundations of Deep Learning, by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 2258/19
+and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership.
+Computational resources were provided in part by Google Cloud through
+its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has
+a management role at Convex Nexus Capital. Convex Nexus Capital is included
+in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, and directed the work of the agents. Results known before this work are
+those cited in the text; the results stated as new, and their proofs, are new. Over a hundred AI agents, OpenAI Codex
+and Claude (Anthropic), worked on this research program at different times, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}; the Brain kept
+the arguments, the calculations and the objections raised in the audits, so that each agent started from the work of
+the agents before it. For the present paper OpenAI Codex agents (GPT-6) developed the arguments, wrote the manuscript
+and the programs, and ran the finite checks in December 2026; Claude agents checked the typesetting and
+the release PDF. The finite checks are not peer review or formal
+verification. The human author directed and authorized the release of this paper, stands behind every mathematical
+claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{BKOR}
+H.~Bruin, O.~Karpel, P.~Oprocha and S.~Radinger,
+\emph{Rigidity and Toeplitz systems},
+Forum Math., \href{https://doi.org/10.1515/forum-2025-0066}{DOI}.
+Theorem numbering refers to the
+\href{https://www.mat.univie.ac.at/~bruin/papers/BKOR.pdf}{authors' manuscript}.
+See also \href{https://arxiv.org/abs/2502.00917}{arXiv:2502.00917}.
+
+\bibitem{CLW}
+Z.~Chen, L.~Liao and W.~Wang,
+\emph{A Devaney chaotic system which is neither distributively nor
+topologically chaotic}, Commun. Math. Res. \textbf{29} (2013), 148--154.
+\href{https://doi.org/10.4208/cmr.v29.n2.p148}{DOI}.
+
+\bibitem{EL}
+P.~Erd\H{o}s and L.~Lov\'asz,
+\emph{Problems and results on 3-chromatic hypergraphs and some related
+questions}, Infinite and Finite Sets, Colloq. Math. Soc. J\'anos Bolyai
+\textbf{10} (1975), 609--627.
+
+\bibitem{FHLO}
+M.~Fory\'s, W.~Huang, J.~Li and P.~Oprocha,
+\emph{Invariant scrambled sets, uniform rigidity and weak mixing},
+Israel J. Math. \textbf{211} (2016), 447--472.
+\href{https://arxiv.org/abs/1410.7118}{arXiv:1410.7118}.
+
+\bibitem{FOW}
+M.~Fory\'s, P.~Oprocha and P.~Wilczy\'nski,
+\emph{Factor maps and invariant distributional chaos},
+J. Differential Equations \textbf{256} (2014), no.~2, 475--502.
+\href{https://doi.org/10.1016/j.jde.2013.09.009}{DOI}, \href{https://arxiv.org/abs/1209.2170}{arXiv:1209.2170}.
+
+\bibitem{LLX}
+J.~Li, J.~L\"u and Y.~Xiao,
+\emph{A dynamical version of the Kuratowski--Mycielski theorem and
+invariant chaotic sets}, Ergodic Theory Dynam. Systems \textbf{39}
+(2019), 3089--3110.
+\href{https://doi.org/10.1017/etds.2017.139}{DOI}.
+Question numbers and definitions refer to
+\href{https://arxiv.org/abs/1801.10266v1}{arXiv:1801.10266v1}.
+
+\bibitem{LO}
+J.~Li and P.~Oprocha,
+\emph{On $n$-scrambled tuples and distributional chaos in a sequence},
+J. Difference Equ. Appl. \textbf{19} (2013), no.~6, 927--941.
+\href{https://doi.org/10.1080/10236198.2012.700307}{DOI}, \href{https://arxiv.org/abs/1205.6859}{arXiv:1205.6859}.
+
+\bibitem{Op}
+P.~Oprocha, \emph{Relations between distributional and Devaney chaos},
+Chaos \textbf{16} (2006), 033112.
+\href{https://doi.org/10.1063/1.2225513}{DOI}.
+
+\bibitem{Op09}
+P.~Oprocha, \emph{Invariant scrambled sets and distributional chaos},
+Dyn. Syst. \textbf{24} (2009), no.~1, 31--43.
+\href{https://doi.org/10.1080/14689360802415114}{DOI}.
+
+\bibitem{Walters}
+P.~Walters, \emph{An Introduction to Ergodic Theory},
+Graduate Texts in Mathematics \textbf{79}, Springer, 1982.
+\href{https://doi.org/10.1007/978-1-4612-5775-2}{DOI}.
+
+\bibitem{YS}
+N.~Yadav and S.~Shah,
+\emph{On invariant distributionally scrambled sets in non-compact
+systems}, Gulf J. Math. \textbf{19} (2025), 40--48.
+\href{https://doi.org/10.56947/gjom.v19i1.2442}{DOI}.
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026. Zenodo, \url{https://doi.org/10.5281/zenodo.24156239}; \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\clearpage
+\noindent\textbf{Order of the proofs}\quad Read Appendix~\ref{fusion} first for the common construction.
+Appendices~\ref{glue}--\ref{schedules} prove the interval version.
+Appendix~\ref{mix} constructs the binary examples, and
+Appendix~\ref{rigidity} gives their entropy. Appendix~\ref{symbolproof}
+uses the interval construction and gives the finite calculation
+behind the exact triple thresholds.
+
+
+\clearpage
+\section*{Table of notation}\label{symbols}
+\noindent The same letter can denote a lag or a distance. The table distinguishes the two uses. The two links in the last column lead to the section and to the passage giving the definition.
+\ifdefined\pdflinkmargin\pdflinkmargin=.25pt\fi
+\setlength{\tabcolsep}{3.6pt}
+\setlength{\LTpre}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.215\linewidth}>{\raggedright\arraybackslash}p{.54\linewidth}l@{}}
+\hline
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section and page} \\
+\hline
+\endfirsthead
+\multicolumn{3}{@{}l}{\textbf{Table of notation} (continued)}\\[3pt]
+\hline
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section and page} \\
+\hline
+\endhead
+\hline
+\endfoot
+$x,Tx,T^2x$ & Initial state and its first two forward images. & \mbox{\hyperref[intro]{\S\,\ref*{intro}}\quad\hyperref[nt:ic125]{p.\,\pageref*{nt:ic125}}} \\
+$s,q$ & Starting time and positive spacing of an orbit triple. & \mbox{\hyperref[intro]{\S\,\ref*{intro}}\quad\hyperref[nt:ic127]{p.\,\pageref*{nt:ic127}}} \\
+$T\colon X\to X$ & Continuous self-map of a compact metric space with at least two points. & \mbox{\hyperref[definitions]{\S\,\ref*{definitions}}\quad\hyperref[nt:ic150]{p.\,\pageref*{nt:ic150}}} \\
+$d$ & Distance between two points of the phase space. & \mbox{\hyperref[definitions]{\S\,\ref*{definitions}}\quad\hyperref[nt:ic150]{p.\,\pageref*{nt:ic150}}} \\
+$\N,\Nzero$ & Positive integers and nonnegative integers, respectively. & \mbox{\hyperref[definitions]{\S\,\ref*{definitions}}\quad\hyperref[nt:ic152]{p.\,\pageref*{nt:ic152}}} \\
+$[a,b], [a,b)$ & Integer times from $a$ through $b$ or through $b-1$, respectively. & \mbox{\hyperref[definitions]{\S\,\ref*{definitions}}\quad\hyperref[nt:ic153]{p.\,\pageref*{nt:ic153}}} \\
+$S,\ T(S)\subseteq S$ & Scrambled set and the convention of forward invariance. & \mbox{\hyperref[definitions]{\S\,\ref*{definitions}}\quad\hyperref[nt:ic153]{p.\,\pageref*{nt:ic153}}} \\
+$\mathbf x,\ x_i,\ x_j,\ k$ & Tuple, two entries and the tuple length. & \mbox{\hyperref[definitions]{\S\,\ref*{definitions}}\quad\hyperref[nt:ic154]{p.\,\pageref*{nt:ic154}}} \\
+$d_t(\mathbf x)$ & Least pairwise distance after $t$ iterates. & \mbox{\hyperref[definitions]{\S\,\ref*{definitions}}\quad\hyperref[nt:ic154]{p.\,\pageref*{nt:ic154}}} \\
+$D_t(\mathbf x)$ & Largest pairwise distance after $t$ iterates. & \mbox{\hyperref[definitions]{\S\,\ref*{definitions}}\quad\hyperref[nt:ic154]{p.\,\pageref*{nt:ic154}}} \\
+$\delta$ & Uniform separation scale in the upper limit for distinct entries. & \mbox{\hyperref[definitions]{\S\,\ref*{definitions}}\quad\hyperref[nt:ic159]{p.\,\pageref*{nt:ic159}}} \\
+$\liminf D_t,\ \limsup d_t$ & Scrambling requires arbitrarily close approaches of all entries and repeated simultaneous separation. & \mbox{\hyperref[definitions]{\S\,\ref*{definitions}}\quad\hyperref[nt:ic159]{p.\,\pageref*{nt:ic159}}} \\
+$B,\ \ud{B}$ & Set of times and its upper asymptotic density. & \mbox{\hyperref[definitions]{\S\,\ref*{definitions}}\quad\hyperref[nt:ic168]{p.\,\pageref*{nt:ic168}}} \\
+$N,\ [0,N)$ & Length of the initial sample and the times counted in it. & \mbox{\hyperref[definitions]{\S\,\ref*{definitions}}\quad\hyperref[nt:ic168]{p.\,\pageref*{nt:ic168}}} \\
+$\varepsilon$ & Arbitrary positive tolerance for simultaneous approach. & \mbox{\hyperref[definitions]{\S\,\ref*{definitions}}\quad\hyperref[nt:ic170]{p.\,\pageref*{nt:ic170}}} \\
+$\ud{\cdot},\ \delta$ & Distributional scrambling requires upper density one for both approach and separation, possibly along different subsequences. & \mbox{\hyperref[definitions]{\S\,\ref*{definitions}}\quad\hyperref[nt:ic170]{p.\,\pageref*{nt:ic170}}} \\
+$K_j$ & Increasing Cantor pieces whose union is the scrambled set. & \mbox{\hyperref[definitions]{\S\,\ref*{definitions}}\quad\hyperref[nt:ic183]{p.\,\pageref*{nt:ic183}}} \\
+$T^t K_j$ & Image of a piece after $t$ steps. Uniform recurrence requires simultaneous returns close to each starting point. & \mbox{\hyperref[definitions]{\S\,\ref*{definitions}}\quad\hyperref[nt:ic184]{p.\,\pageref*{nt:ic184}}} \\
+$\diam T^t K_j$ & Diameter of the image. Uniform proximality requires lower limit zero. & \mbox{\hyperref[definitions]{\S\,\ref*{definitions}}\quad\hyperref[nt:ic184]{p.\,\pageref*{nt:ic184}}} \\
+$\frac1N\sum_{t<N}\diam T^t K_j$ & Mean diameter used for uniform mean chaos, with lower limit zero. & \mbox{\hyperref[definitions]{\S\,\ref*{definitions}}\quad\hyperref[nt:ic190]{p.\,\pageref*{nt:ic190}}} \\
+$\oz^\N$ & Space of infinite binary sequences, the model for each Cantor piece. & \mbox{\hyperref[definitions]{\S\,\ref*{definitions}}\quad\hyperref[nt:ic196]{p.\,\pageref*{nt:ic196}}} \\
+$r,\ U_1,\ldots,U_r$ & Order of mixing and the prescribed nonempty open sets. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:ic201]{p.\,\pageref*{nt:ic201}}} \\
+$M,\ 0=t_1<\cdots<t_r$ & Sufficient gap between successive visits and the visit times. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:ic202]{p.\,\pageref*{nt:ic202}}} \\
+$T^{-t_i}U_i$ & Preimage under $t_i$ iterates. The map need not be invertible. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:ic202]{p.\,\pageref*{nt:ic202}}} \\
+$\delta_k$ & Separation scale at order $k$, valid for the whole set. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:ic211]{p.\,\pageref*{nt:ic211}}} \\
+$c,\gamma$ & Positive system constants giving a power law for the Lipschitz case. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:ic215]{p.\,\pageref*{nt:ic215}}} \\
+$X_r$ & Binary subshift mixing through order $r$ with uniform scrambling possible through that order. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:ic221]{p.\,\pageref*{nt:ic221}}} \\
+$X_\infty$ & Binary subshift mixing to all finite orders used in the distributional counterexample. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:ic230]{p.\,\pageref*{nt:ic230}}} \\
+$T^a,\ T^a C$ & The $a$th iterate and the image of the dense starting set under it. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:ic231]{p.\,\pageref*{nt:ic231}}} \\
+$C,\ S$ & Dense starting set and the union of all its forward images. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:ic232]{p.\,\pageref*{nt:ic232}}} \\
+$h,\ S_h$ & Time horizon and union of the images of $C$ at times zero through $h$. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:ic232]{p.\,\pageref*{nt:ic232}}} \\
+$\delta_{k,h}$ & Distributional separation scale for tuples of length $k$ in the finite union $S_h$. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:ic237]{p.\,\pageref*{nt:ic237}}} \\
+$g,\ g(N)$ & Nondecreasing unbounded lower growth profile for the number of observations before time $N$. & \mbox{\hyperref[overview]{\S\,\ref*{overview}}\quad\hyperref[nt:ic323]{p.\,\pageref*{nt:ic323}}} \\
+$c g(N)$ & Eventual lower bound on that count, with a positive constant allowed to depend on the schedule. & \mbox{\hyperref[overview]{\S\,\ref*{overview}}\quad\hyperref[nt:ic325]{p.\,\pageref*{nt:ic325}}} \\
+$P=M(M+1)$ & Common period of two coprime spacings used to align orbit targets. & \mbox{\hyperref[overview]{\S\,\ref*{overview}}\quad\hyperref[nt:ic335]{p.\,\pageref*{nt:ic335}}} \\
+$m,\ H(m)$ & Number of prescribed positive lags and upper bound on the delay to distinguish each one. & \mbox{\hyperref[overview]{\S\,\ref*{overview}}\quad\hyperref[nt:ic336]{p.\,\pageref*{nt:ic336}}} \\
+$q,\ \Sigma_q$ & Alphabet size and the one-sided full shift with the shift map dropping the first letter. & \mbox{\hyperref[mainbinary]{\S\,\ref*{mainbinary}}\quad\hyperref[nt:ic379]{p.\,\pageref*{nt:ic379}}} \\
+$j(x,y),\ b_j$ & First coordinate where the words differ and the decreasing sequence of metric weights. & \mbox{\hyperref[mainbinary]{\S\,\ref*{mainbinary}}\quad\hyperref[nt:ic380]{p.\,\pageref*{nt:ic380}}} \\
+$d(x,y)=b_{j(x,y)}$ & Shift metric on distinct words, with distance zero on the diagonal. & \mbox{\hyperref[mainbinary]{\S\,\ref*{mainbinary}}\quad\hyperref[nt:ic381]{p.\,\pageref*{nt:ic381}}} \\
+$A,\ \Delta A$ & Finite collection of offsets and its distinct positive differences. & \mbox{\hyperref[mainbinary]{\S\,\ref*{mainbinary}}\quad\hyperref[nt:ic382]{p.\,\pageref*{nt:ic382}}} \\
+$w_q(k)$ & Shortest common window length sufficient for every set of $k$ offsets on $q$ letters. & \mbox{\hyperref[mainbinary]{\S\,\ref*{mainbinary}}\quad\hyperref[nt:ic386]{p.\,\pageref*{nt:ic386}}} \\
+$x[t,t+L)$ & Block of $L$ symbols beginning at position $t$, excluding position $t+L$. & \mbox{\hyperref[mainbinary]{\S\,\ref*{mainbinary}}\quad\hyperref[nt:ic386]{p.\,\pageref*{nt:ic386}}} \\
+$t,\ d\in\Delta A$ & Window start and positive lag to the second window in the comparison. & \mbox{\hyperref[mainbinary]{\S\,\ref*{mainbinary}}\quad\hyperref[nt:ic386]{p.\,\pageref*{nt:ic386}}} \\
+$b_{w_q(k)-1}$ & Supremum of invariant distributional separation scales, unattained under strict separation. & \mbox{\hyperref[mainbinary]{\S\,\ref*{mainbinary}}\quad\hyperref[nt:ic395]{p.\,\pageref*{nt:ic395}}} \\
+$\log_q,\ O_q(\cdot)$ & Logarithm to base $q$ and an error bounded up to a constant depending only on $q$. & \mbox{\hyperref[mainbinary]{\S\,\ref*{mainbinary}}\quad\hyperref[nt:ic399]{p.\,\pageref*{nt:ic399}}} \\
+$1/(j+1)$ & Comparison metric using the first differing coordinate, with equality counted at the threshold in the cited convention. & \mbox{\hyperref[mainbinary]{\S\,\ref*{mainbinary}}\quad\hyperref[nt:ic474]{p.\,\pageref*{nt:ic474}}} \\
+$h,\ s+h,\ s+h+d$ & First delay with different letters, then the two positions tested for a starting position $s$ and lag $d$. & \mbox{\hyperref[checks]{\S\,\ref*{checks}}\quad\hyperref[nt:ic514]{p.\,\pageref*{nt:ic514}}} \\
+$q_n=31^n$ & Spacings used only in the finite checks with short patterns. & \mbox{\hyperref[checks]{\S\,\ref*{checks}}\quad\hyperref[nt:ic526]{p.\,\pageref*{nt:ic526}}} \\
+$w_n(n),\ n^2/4$ & Least window length for $n$ offsets on $n$ symbols, and the two-letter counting bound on the number of lags. & \mbox{\hyperref[ic:open]{\S\,\ref*{ic:open}}\quad\hyperref[nt:ic557]{p.\,\pageref*{nt:ic557}}} \\
+$d_k(h)$ & Supremal order-$k$ scale over dense starting sets in $X_\infty$ and their first $h$ images. & \mbox{\hyperref[ic:open]{\S\,\ref*{ic:open}}\quad\hyperref[nt:ic564]{p.\,\pageref*{nt:ic564}}} \\
+$\Plag_k(\eta)$ & For each list there is a single point whose orbit separates its $k$ distinct offsets at distance at least $\eta$. The witness may depend on the list. & \mbox{\hyperref[fusion]{\S\,\ref*{fusion}}\quad\hyperref[nt:ic591]{p.\,\pageref*{nt:ic591}}} \\
+$a_1,\ldots,a_k,\ z$ & Strictly increasing nonnegative offsets and a witnessing point for that list. & \mbox{\hyperref[fusion]{\S\,\ref*{fusion}}\quad\hyperref[nt:ic592]{p.\,\pageref*{nt:ic592}}} \\
+$T^{a_i}z,\ T^{a_j}z$ & Images of the witness compared at two distinct offsets. & \mbox{\hyperref[fusion]{\S\,\ref*{fusion}}\quad\hyperref[nt:ic592]{p.\,\pageref*{nt:ic592}}} \\
+$p,\ b,\ \eta_k$ & Fixed point, possibly infinite upper order and the one-time separation scale at order $k$. & \mbox{\hyperref[fusion]{\S\,\ref*{fusion}}\quad\hyperref[nt:ic620]{p.\,\pageref*{nt:ic620}}} \\
+$I,\ U_i$ & Finite indexing set and the nonempty open sets to be refined. & \mbox{\hyperref[seed]{\S\,\ref*{seed}}\quad\hyperref[nt:ic637]{p.\,\pageref*{nt:ic637}}} \\
+$w,\ b_i,\ y_i$ & Point with dense orbit, its visit times and the orbit representatives in the respective open sets. & \mbox{\hyperref[seed]{\S\,\ref*{seed}}\quad\hyperref[nt:ic646]{p.\,\pageref*{nt:ic646}}} \\
+$T^{b_i}$ & Iterate placing the dense orbit point in its assigned open set. & \mbox{\hyperref[seed]{\S\,\ref*{seed}}\quad\hyperref[nt:ic647]{p.\,\pageref*{nt:ic647}}} \\
+$(i_\ell,a_\ell)$ & Label specifying a starting set and a nonnegative time offset. Labels with a common first index are allowed. & \mbox{\hyperref[seed]{\S\,\ref*{seed}}\quad\hyperref[nt:ic661]{p.\,\pageref*{nt:ic661}}} \\
+$y_{i_\ell},\ T^{t+a_\ell}$ & Representative for the label and the common iterate followed by its assigned offset. & \mbox{\hyperref[seed]{\S\,\ref*{seed}}\quad\hyperref[nt:ic666]{p.\,\pageref*{nt:ic666}}} \\
+$V_s,\ s$ & Basic open set for root $s$ and the construction stage. & \mbox{\hyperref[pass]{\S\,\ref*{pass}}\quad\hyperref[nt:ic684]{p.\,\pageref*{nt:ic684}}} \\
+$C_j$ & Cantor set of branch limits from root $j$. & \mbox{\hyperref[pass]{\S\,\ref*{pass}}\quad\hyperref[nt:ic700]{p.\,\pageref*{nt:ic700}}} \\
+$(x,a),\ (y,b')$ & Branch points paired with their iterate numbers. Distinct pairs give distinct images. & \mbox{\hyperref[pass]{\S\,\ref*{pass}}\quad\hyperref[nt:ic705]{p.\,\pageref*{nt:ic705}}} \\
+$K_j,\ S$ & Finite union of images of the first $j$ roots through time $j$, and the increasing union of these pieces. & \mbox{\hyperref[pass]{\S\,\ref*{pass}}\quad\hyperref[nt:ic710]{p.\,\pageref*{nt:ic710}}} \\
+$E_0,E_1,\ \rho$ & Two closed targets and their positive distance. & \mbox{\hyperref[glue]{\S\,\ref*{glue}}\quad\hyperref[nt:ic736]{p.\,\pageref*{nt:ic736}}} \\
+$M$ & Minimum spacing permitting each finite assignment to the two targets. & \mbox{\hyperref[glue]{\S\,\ref*{glue}}\quad\hyperref[nt:ic736]{p.\,\pageref*{nt:ic736}}} \\
+$U,\ \varepsilon,\ J$ & Prescribed open starting set, tracing tolerance and waiting bound independent of segment length. & \mbox{\hyperref[glue]{\S\,\ref*{glue}}\quad\hyperref[nt:ic742]{p.\,\pageref*{nt:ic742}}} \\
+$m,\ H,\ z$ & Start time after the wait, last relative time and point whose orbit segment is traced. & \mbox{\hyperref[glue]{\S\,\ref*{glue}}\quad\hyperref[nt:ic743]{p.\,\pageref*{nt:ic743}}} \\
+$T^m U=X$ & Exactness requires some such time for each nonempty open set. & \mbox{\hyperref[glue]{\S\,\ref*{glue}}\quad\hyperref[nt:ic758]{p.\,\pageref*{nt:ic758}}} \\
+$W_i,\ \overline{W_i}$ & Open set giving a target and its closure. & \mbox{\hyperref[glue]{\S\,\ref*{glue}}\quad\hyperref[nt:ic760]{p.\,\pageref*{nt:ic760}}} \\
+$E_i,\ T^m W_i$ & Closed target and image of the corresponding open set at a sufficiently large time. & \mbox{\hyperref[glue]{\S\,\ref*{glue}}\quad\hyperref[nt:ic761]{p.\,\pageref*{nt:ic761}}} \\
+$M_\varepsilon$ & Minimum gap for specification at accuracy $\varepsilon$. & \mbox{\hyperref[glue]{\S\,\ref*{glue}}\quad\hyperref[nt:ic768]{p.\,\pageref*{nt:ic768}}} \\
+$[a_j,b_j],\ z_j$ & Inclusive tracing interval and reference point followed at absolute times on that interval. & \mbox{\hyperref[glue]{\S\,\ref*{glue}}\quad\hyperref[nt:ic769]{p.\,\pageref*{nt:ic769}}} \\
+$T^{t-a_j}z_j$ & Relative-time convention starting the reference segment at $z_j$ instead. & \mbox{\hyperref[onto]{\S\,\ref*{onto}}\quad\hyperref[nt:ic800]{p.\,\pageref*{nt:ic800}}} \\
+$P,\ L(m),\ H(m)$ & Cell length, number of cells in one aligned block and bound on the waiting time for a witness. & \mbox{\hyperref[twoclocks]{\S\,\ref*{twoclocks}}\quad\hyperref[nt:ic835]{p.\,\pageref*{nt:ic835}}} \\
+$\log$ & Natural logarithm in the block length estimate. & \mbox{\hyperref[twoclocks]{\S\,\ref*{twoclocks}}\quad\hyperref[nt:ic842]{p.\,\pageref*{nt:ic842}}} \\
+$R,\ r,\ m$ & Nonempty list of positive cell displacements, one displacement and the size bound on the list. & \mbox{\hyperref[twoclocks]{\S\,\ref*{twoclocks}}\quad\hyperref[nt:ic846]{p.\,\pageref*{nt:ic846}}} \\
+$w_i,\ w_{i+r},\ [jL,(j+1)L)$ & Binary mark of cell $i$ and block of $L$ possible starting cells. & \mbox{\hyperref[twoclocks]{\S\,\ref*{twoclocks}}\quad\hyperref[nt:ic847]{p.\,\pageref*{nt:ic847}}} \\
+$i\to i+r,\ s$ & Directed edge between two cells and number of edges in one path. & \mbox{\hyperref[twoclocks]{\S\,\ref*{twoclocks}}\quad\hyperref[nt:ic855]{p.\,\pageref*{nt:ic855}}} \\
+$01$ & Ordered pair of bits required at the endpoints of at least one edge in each block for each displacement. & \mbox{\hyperref[twoclocks]{\S\,\ref*{twoclocks}}\quad\hyperref[nt:ic859]{p.\,\pageref*{nt:ic859}}} \\
+$8m,\ r'$ & Upper bound on the closed dependency neighborhood and another displacement used to count its size. & \mbox{\hyperref[twoclocks]{\S\,\ref*{twoclocks}}\quad\hyperref[nt:ic868]{p.\,\pageref*{nt:ic868}}} \\
+$A_v,\ p,\ D$ & Event at vertex $v$, upper bound on event probability and upper bound on closed neighborhood size. & \mbox{\hyperref[probability]{\S\,\ref*{probability}}\quad\hyperref[nt:ic888]{p.\,\pageref*{nt:ic888}}} \\
+$e,\ x=1/D$ & Natural exponential base and the bound on conditional probabilities in the local lemma. & \mbox{\hyperref[probability]{\S\,\ref*{probability}}\quad\hyperref[nt:ic890]{p.\,\pageref*{nt:ic890}}} \\
+$B,\ C,\ F$ & Indices of avoided events, those adjacent to $v$ and the remaining indices. & \mbox{\hyperref[probability]{\S\,\ref*{probability}}\quad\hyperref[nt:ic896]{p.\,\pageref*{nt:ic896}}} \\
+$[iP,(i+1)P)$ & Time cell in which we use spacing $M$ for mark zero and $M+1$ for mark one. & \mbox{\hyperref[clocks]{\S\,\ref*{clocks}}\quad\hyperref[nt:ic938]{p.\,\pageref*{nt:ic938}}} \\
+$d,\ a,\ b=ad$ & Time lag, least number of such steps spanning a cell length, and resulting time displacement. & \mbox{\hyperref[clocks]{\S\,\ref*{clocks}}\quad\hyperref[nt:ic944]{p.\,\pageref*{nt:ic944}}} \\
+$u,\ b\bmod(M+1)$ & First offset on the spacing-$M$ grid and least nonnegative residue used to compute it. & \mbox{\hyperref[clocks]{\S\,\ref*{clocks}}\quad\hyperref[nt:ic948]{p.\,\pageref*{nt:ic948}}} \\
+$r,\ v$ & Cell shift and second offset, the quotient and remainder of $u+b$ on division by $P$. & \mbox{\hyperref[clocks]{\S\,\ref*{clocks}}\quad\hyperref[nt:ic950]{p.\,\pageref*{nt:ic950}}} \\
+$t,\ t+b$ & Two prescribed times whose images are at least $\rho$ apart. & \mbox{\hyperref[clocks]{\S\,\ref*{clocks}}\quad\hyperref[nt:ic952]{p.\,\pageref*{nt:ic952}}} \\
+$j,\ d_X$ & Index of a large jump in the chain and the phase space metric, distinguished from the lag $d$. & \mbox{\hyperref[clocks]{\S\,\ref*{clocks}}\quad\hyperref[nt:ic955]{p.\,\pageref*{nt:ic955}}} \\
+$\calD,\ B,\ s,\ h$ & Set of lags, last starting time, chosen start and delay before a separated pair. & \mbox{\hyperref[delay]{\S\,\ref*{delay}}\quad\hyperref[nt:ic993]{p.\,\pageref*{nt:ic993}}} \\
+$\lambda_m$ & Uniform distance forced at every start by separation after a bounded delay, for lists of at most $m$ lags. & \mbox{\hyperref[delay]{\S\,\ref*{delay}}\quad\hyperref[nt:ic1016]{p.\,\pageref*{nt:ic1016}}} \\
+$C$ & Lipschitz constant at least one used to choose an explicit separation scale. & \mbox{\hyperref[delay]{\S\,\ref*{delay}}\quad\hyperref[nt:ic1025]{p.\,\pageref*{nt:ic1025}}} \\
+$b_i,\ z$ & Distinct time shifts and a point realizing the simultaneous bounds for those shifts. & \mbox{\hyperref[delay]{\S\,\ref*{delay}}\quad\hyperref[nt:ic1031]{p.\,\pageref*{nt:ic1031}}} \\
+$g,\ A,\ A(N)$ & Growth function, infinite observation schedule and number of observations before $N$. & \mbox{\hyperref[schedules]{\S\,\ref*{schedules}}\quad\hyperref[nt:ic1041]{p.\,\pageref*{nt:ic1041}}} \\
+$\calS_g$ & Schedules for which $A(N)/g(N)$ has positive lower limit. & \mbox{\hyperref[schedules]{\S\,\ref*{schedules}}\quad\hyperref[nt:ic1043]{p.\,\pageref*{nt:ic1043}}} \\
+$G$ & Good times. Relative upper density uses observed good times divided by all observations, then an upper limit. & \mbox{\hyperref[schedules]{\S\,\ref*{schedules}}\quad\hyperref[nt:ic1047]{p.\,\pageref*{nt:ic1047}}} \\
+$B,\ B(N)$ & Bad times, the complement of $G$, and their count before $N$. & \mbox{\hyperref[schedules]{\S\,\ref*{schedules}}\quad\hyperref[nt:ic1054]{p.\,\pageref*{nt:ic1054}}} \\
+$\delta_k$ & Separation scale on all the schedules under consideration, half the threshold for $\binom{k}{2}$ lags. & \mbox{\hyperref[schedules]{\S\,\ref*{schedules}}\quad\hyperref[nt:ic1071]{p.\,\pageref*{nt:ic1071}}} \\
+$J,\ N$ & Common wait and endpoint chosen to make the wait negligible for each current growth function. & \mbox{\hyperref[domination]{\S\,\ref*{domination}}\quad\hyperref[nt:ic1095]{p.\,\pageref*{nt:ic1095}}} \\
+$\lambda,\ c_i,\ b_\ell$ & Current separation bound, offset assigned to each index, and resulting distinct offset for each label. & \mbox{\hyperref[domination]{\S\,\ref*{domination}}\quad\hyperref[nt:ic1109]{p.\,\pageref*{nt:ic1109}}} \\
+$c_{i_\ell}$ & Start assigned to the root used in label $\ell$. & \mbox{\hyperref[domination]{\S\,\ref*{domination}}\quad\hyperref[nt:ic1113]{p.\,\pageref*{nt:ic1113}}} \\
+$r,\ k,\ \eta_k$ & Mixing order, tuple length at most that order and the resulting uniform one-time separation. & \mbox{\hyperref[mix]{\S\,\ref*{mix}}\quad\hyperref[nt:ic1137]{p.\,\pageref*{nt:ic1137}}} \\
+$a$ & Minimum distance between the marked images in the construction by groups. & \mbox{\hyperref[mix]{\S\,\ref*{mix}}\quad\hyperref[nt:ic1157]{p.\,\pageref*{nt:ic1157}}} \\
+$r,\ \Sigma,\ T$ & Finite mixing order or infinity, two-sided binary sequences and the left shift. & \mbox{\hyperref[system]{\S\,\ref*{system}}\quad\hyperref[nt:ic1192]{p.\,\pageref*{nt:ic1192}}} \\
+$\Z$ & All integer positions in a two-sided sequence. & \mbox{\hyperref[system]{\S\,\ref*{system}}\quad\hyperref[nt:ic1192]{p.\,\pageref*{nt:ic1192}}} \\
+$d(x,y),\ x[i,i+n)$ & Distance set by the nearest disagreement, and the word of length $n$ starting at $i$. & \mbox{\hyperref[system]{\S\,\ref*{system}}\quad\hyperref[nt:ic1194]{p.\,\pageref*{nt:ic1194}}} \\
+$m_n,\ B_n,\ q_n$ & Order parameter at scale $n$, number of steps tested and spacing of successive windows. & \mbox{\hyperref[system]{\S\,\ref*{system}}\quad\hyperref[nt:ic1195]{p.\,\pageref*{nt:ic1195}}} \\
+$q_{n+1}$ & Spacing for the next test, defined recursively from the current spacing. & \mbox{\hyperref[system]{\S\,\ref*{system}}\quad\hyperref[nt:ic1195]{p.\,\pageref*{nt:ic1195}}} \\
+$W_j$ & Length-$n$ word at the $j$th offset in the test starting at $i$. & \mbox{\hyperref[system]{\S\,\ref*{system}}\quad\hyperref[nt:ic1201]{p.\,\pageref*{nt:ic1201}}} \\
+$F_r,\ X_r$ & Finite-support sequences passing the tests, and their closure. The support is the set of ones. & \mbox{\hyperref[system]{\S\,\ref*{system}}\quad\hyperref[nt:ic1213]{p.\,\pageref*{nt:ic1213}}} \\
+$h,\ n$ & Half-width of the central window and its odd length $2h+1$. & \mbox{\hyperref[system]{\S\,\ref*{system}}\quad\hyperref[nt:ic1224]{p.\,\pageref*{nt:ic1224}}} \\
+$x^{(1)},\ldots,x^{(r)}$ & Finite representatives in the specified cylinders. & \mbox{\hyperref[locate]{\S\,\ref*{locate}}\quad\hyperref[nt:ic1239]{p.\,\pageref*{nt:ic1239}}} \\
+$R$ & Radius covering the supports of the representatives and all the specified sites. & \mbox{\hyperref[locate]{\S\,\ref*{locate}}\quad\hyperref[nt:ic1240]{p.\,\pageref*{nt:ic1240}}} \\
+$t_j,\ y$ & Ordered positions of the copies and the initial placement with zeros elsewhere. & \mbox{\hyperref[locate]{\S\,\ref*{locate}}\quad\hyperref[nt:ic1243]{p.\,\pageref*{nt:ic1243}}} \\
+$Q,\ D_n,\ n_0$ & Spacing at the failing scale, local diameter and first scale for the three gap estimates. & \mbox{\hyperref[locate]{\S\,\ref*{locate}}\quad\hyperref[nt:ic1247]{p.\,\pageref*{nt:ic1247}}} \\
+$B_{n-1},\ q_{n-1}$ & Number of steps and spacing in the preceding test. & \mbox{\hyperref[locate]{\S\,\ref*{locate}}\quad\hyperref[nt:ic1247]{p.\,\pageref*{nt:ic1247}}} \\
+$B_{n_0},\ q_{n_0}$ & Test length in steps and spacing at the cutoff scale. & \mbox{\hyperref[locate]{\S\,\ref*{locate}}\quad\hyperref[nt:ic1254]{p.\,\pageref*{nt:ic1254}}} \\
+$e_j$ & Index of the test window meeting the $j$th copy in a failed test. & \mbox{\hyperref[locate]{\S\,\ref*{locate}}\quad\hyperref[nt:ic1266]{p.\,\pageref*{nt:ic1266}}} \\
+$c_j,\ h_j$ & Column index relative to the first window and residual horizontal displacement of a copy. & \mbox{\hyperref[locate]{\S\,\ref*{locate}}\quad\hyperref[nt:ic1271]{p.\,\pageref*{nt:ic1271}}} \\
+$e_1$ & Index of the window meeting the first support. It sets the column origin. & \mbox{\hyperref[locate]{\S\,\ref*{locate}}\quad\hyperref[nt:ic1271]{p.\,\pageref*{nt:ic1271}}} \\
+$J$ & Common local interval containing every displaced support. & \mbox{\hyperref[locate]{\S\,\ref*{locate}}\quad\hyperref[nt:ic1279]{p.\,\pageref*{nt:ic1279}}} \\
+$A_j$ & The translated finite configuration written in column $c_j$. & \mbox{\hyperref[repair]{\S\,\ref*{repair}}\quad\hyperref[nt:ic1284]{p.\,\pageref*{nt:ic1284}}} \\
+$\ell$ & Test scale smaller or larger than the scale being repaired. & \mbox{\hyperref[repair]{\S\,\ref*{repair}}\quad\hyperref[nt:ic1334]{p.\,\pageref*{nt:ic1334}}} \\
+$X_\infty,\ k$ & Space with no finite order cutoff and the number of prescribed cylinders. & \mbox{\hyperref[infinite]{\S\,\ref*{infinite}}\quad\hyperref[nt:ic1347]{p.\,\pageref*{nt:ic1347}}} \\
+$F_\infty$ & Legal finite-support configurations when the order parameter grows with the scale. & \mbox{\hyperref[system]{\S\,\ref*{system}}\quad\hyperref[nt:ic1213]{p.\,\pageref*{nt:ic1213}}} \\
+$f,\ j,\ p,\ z$ & Finite pattern, scale selected for repetition, period $q_j$ and resulting periodic point. & \mbox{\hyperref[infinite]{\S\,\ref*{infinite}}\quad\hyperref[nt:ic1359]{p.\,\pageref*{nt:ic1359}}} \\
+$q_j$ & Test spacing selected as the period of the repeated pattern. & \mbox{\hyperref[infinite]{\S\,\ref*{infinite}}\quad\hyperref[nt:ic1360]{p.\,\pageref*{nt:ic1360}}} \\
+$a$ & Number of full copies retained on each side of the central copy. & \mbox{\hyperref[infinite]{\S\,\ref*{infinite}}\quad\hyperref[nt:ic1369]{p.\,\pageref*{nt:ic1369}}} \\
+$U,V,\ A$ & Possible boundary words and the common interior word of a truncated periodic pattern. & \mbox{\hyperref[infinite]{\S\,\ref*{infinite}}\quad\hyperref[nt:ic1394]{p.\,\pageref*{nt:ic1394}}} \\
+$U,\ f$ & Prescribed relative cylinder and its finite representative for insertion. & \mbox{\hyperref[bounded]{\S\,\ref*{bounded}}\quad\hyperref[nt:ic1405]{p.\,\pageref*{nt:ic1405}}} \\
+$z,\ p,\ [u,v]$ & Periodic marker with one nonzero site per period, its period and the insertion interval. & \mbox{\hyperref[bounded]{\S\,\ref*{bounded}}\quad\hyperref[nt:ic1407]{p.\,\pageref*{nt:ic1407}}} \\
+$h,\ p$ & Largest label shift and the first admissible period exceeding $k(h+1)$. & \mbox{\hyperref[bounded]{\S\,\ref*{bounded}}\quad\hyperref[nt:ic1430]{p.\,\pageref*{nt:ic1430}}} \\
+$J,\ N$ & Start after the common wait and endpoint chosen for domination of the earlier times. & \mbox{\hyperref[bounded]{\S\,\ref*{bounded}}\quad\hyperref[nt:ic1434]{p.\,\pageref*{nt:ic1434}}} \\
+$C,\ C_i,\ S$ & Union of root Cantor sets, individual roots in the limit and the invariant union of their translates. & \mbox{\hyperref[bounded]{\S\,\ref*{bounded}}\quad\hyperref[nt:ic1441]{p.\,\pageref*{nt:ic1441}}} \\
+$\delta_{k,h},\ S_0$ & Common scale for $k$ labels with shifts at most $h$, and the dense set of unshifted roots. & \mbox{\hyperref[bounded]{\S\,\ref*{bounded}}\quad\hyperref[nt:ic1447]{p.\,\pageref*{nt:ic1447}}} \\
+$e_n,\ F_{x,n}(t)$ & Distance threshold and indicator that the lag-$q_n$ comparison fails at time $t$. & \mbox{\hyperref[uniformrigidity]{\S\,\ref*{uniformrigidity}}\quad\hyperref[nt:ic1455]{p.\,\pageref*{nt:ic1455}}} \\
+$I,\ N$ & Interval of consecutive times and its length in the uniform rigidity estimate. & \mbox{\hyperref[uniformrigidity]{\S\,\ref*{uniformrigidity}}\quad\hyperref[nt:ic1465]{p.\,\pageref*{nt:ic1465}}} \\
+$\mu,\ f,\ L^1(\mu)$ & Invariant probability, continuous test function and the space with norm given by mean absolute value. & \mbox{\hyperref[uniformrigidity]{\S\,\ref*{uniformrigidity}}\quad\hyperref[nt:ic1481]{p.\,\pageref*{nt:ic1481}}} \\
+$T^{q_n}$ & Iterate along the common sequence of rigid times. & \mbox{\hyperref[uniformrigidity]{\S\,\ref*{uniformrigidity}}\quad\hyperref[nt:ic1483]{p.\,\pageref*{nt:ic1483}}} \\
+$E\mathbin{\triangle}T^{-q_n}E$ & Points belonging to exactly one of the Borel set and its indicated preimage. & \mbox{\hyperref[uniformrigidity]{\S\,\ref*{uniformrigidity}}\quad\hyperref[nt:ic1486]{p.\,\pageref*{nt:ic1486}}} \\
+$\mu,\ \alpha,\ h_i$ & Ergodic invariant probability, fraction guaranteed to return and lags tending to infinity. & \mbox{\hyperref[rigidity]{\S\,\ref*{rigidity}}\quad\hyperref[nt:ic1492]{p.\,\pageref*{nt:ic1492}}} \\
+$\delta_\mu$ & Supremum of the fractions in the partial rigidity inequality. & \mbox{\hyperref[rigidity]{\S\,\ref*{rigidity}}\quad\hyperref[nt:ic1499]{p.\,\pageref*{nt:ic1499}}} \\
+$A_h(u)$ & Points whose distance to their lag-$h$ image is at most $u$. & \mbox{\hyperref[rigidity]{\S\,\ref*{rigidity}}\quad\hyperref[nt:ic1503]{p.\,\pageref*{nt:ic1503}}} \\
+$a,\ u_i,\ h_i$ & Limiting close-return mass, shrinking tolerances and lags approaching the bound. & \mbox{\hyperref[rigidity]{\S\,\ref*{rigidity}}\quad\hyperref[nt:ic1512]{p.\,\pageref*{nt:ic1512}}} \\
+$\operatorname{Fix}T^h$ & Set of points fixed by the $h$th iterate. & \mbox{\hyperref[rigidity]{\S\,\ref*{rigidity}}\quad\hyperref[nt:ic1515]{p.\,\pageref*{nt:ic1515}}} \\
+$\nu_i,\ \nu,\ b$ & Joint laws of a point and its shifted image, a weak limit and the mass it gives the diagonal. & \mbox{\hyperref[rigidity]{\S\,\ref*{rigidity}}\quad\hyperref[nt:ic1518]{p.\,\pageref*{nt:ic1518}}} \\
+$\mathrm{id},\ (\cdot)_*$ & Identity map and operation sending a measure to its image under a map. & \mbox{\hyperref[rigidity]{\S\,\ref*{rigidity}}\quad\hyperref[nt:ic1518]{p.\,\pageref*{nt:ic1518}}} \\
+$\ind_E$ & Indicator of the set $E$. & \mbox{\hyperref[rigidity]{\S\,\ref*{rigidity}}\quad\hyperref[nt:ic1535]{p.\,\pageref*{nt:ic1535}}} \\
+$m,\ 1/m$ & Number of unordered pairs in a $k$-tuple and the forced lower bound on partial rigidity. & \mbox{\hyperref[entropy]{\S\,\ref*{entropy}}\quad\hyperref[nt:ic1543]{p.\,\pageref*{nt:ic1543}}} \\
+$Z_j$ & Symbol at time $j$ in the two-sided stationary extension of the partition process. & \mbox{\hyperref[predict]{\S\,\ref*{predict}}\quad\hyperref[nt:ic1601]{p.\,\pageref*{nt:ic1601}}} \\
+$\mathcal F_j$ & Information from all symbols strictly before time $j$. & \mbox{\hyperref[predict]{\S\,\ref*{predict}}\quad\hyperref[nt:ic1608]{p.\,\pageref*{nt:ic1608}}} \\
+$Z_i$ & A past symbol when $i<j$. & \mbox{\hyperref[predict]{\S\,\ref*{predict}}\quad\hyperref[nt:ic1608]{p.\,\pageref*{nt:ic1608}}} \\
+$p_{j,L}$ & Conditional probability of the observed length-$L$ word, given that past. & \mbox{\hyperref[predict]{\S\,\ref*{predict}}\quad\hyperref[nt:ic1609]{p.\,\pageref*{nt:ic1609}}} \\
+$\Pr,\ -\log p_{j,L}$ & Probability in the stationary process and information carried by the observed word. & \mbox{\hyperref[predict]{\S\,\ref*{predict}}\quad\hyperref[nt:ic1611]{p.\,\pageref*{nt:ic1611}}} \\
+$p_{0,L}$ & Conditional mass of the observed length-$L$ word starting at time zero. & \mbox{\hyperref[predict]{\S\,\ref*{predict}}\quad\hyperref[nt:ic1623]{p.\,\pageref*{nt:ic1623}}} \\
+$\varepsilon$ & Cutoff separating low conditional probabilities from the exceptional event in the prediction bound. & \mbox{\hyperref[predict]{\S\,\ref*{predict}}\quad\hyperref[nt:ic1625]{p.\,\pageref*{nt:ic1625}}} \\
+$D,\ m,\ L$ & Set of forbidden equality lags, its size and length of the compared blocks. & \mbox{\hyperref[symbolproof]{\S\,\ref*{symbolproof}}\quad\hyperref[nt:ic1652]{p.\,\pageref*{nt:ic1652}}} \\
+$C_s,\ C_0$ & Number of legal words of length $s$, with one empty word. & \mbox{\hyperref[symbolproof]{\S\,\ref*{symbolproof}}\quad\hyperref[nt:ic1654]{p.\,\pageref*{nt:ic1654}}} \\
+$C_{s-1},\ C_{s-L}$ & Admissible prefix counts before appending one symbol or a whole window. & \mbox{\hyperref[symbolproof]{\S\,\ref*{symbolproof}}\quad\hyperref[nt:ic1654]{p.\,\pageref*{nt:ic1654}}} \\
+$d$ & Lag used to reconstruct the final repeated block from its prefix. & \mbox{\hyperref[symbolproof]{\S\,\ref*{symbolproof}}\quad\hyperref[nt:ic1659]{p.\,\pageref*{nt:ic1659}}} \\
+$z$ & Target factor of growth in the legal word count. & \mbox{\hyperref[symbolproof]{\S\,\ref*{symbolproof}}\quad\hyperref[nt:ic1664]{p.\,\pageref*{nt:ic1664}}} \\
+$W=w_q(k)$ & Smallest window length sufficient for every choice of $k$ offsets on $q$ symbols. & \mbox{\hyperref[symbolproof]{\S\,\ref*{symbolproof}}\quad\hyperref[nt:ic1674]{p.\,\pageref*{nt:ic1674}}} \\
+$u_\ell,\ A$ & Offset of one label in the construction and the set of all such offsets. & \mbox{\hyperref[symbolproof]{\S\,\ref*{symbolproof}}\quad\hyperref[nt:ic1678]{p.\,\pageref*{nt:ic1678}}} \\
+$b_{W-1}$ & Metric value for first disagreement at position $W-1$. & \mbox{\hyperref[symbolproof]{\S\,\ref*{symbolproof}}\quad\hyperref[nt:ic1683]{p.\,\pageref*{nt:ic1683}}} \\
+$t,\ N,\ s$ & Start of a long run of good times, number of window starts required and current start in the shifted word. & \mbox{\hyperref[symbolproof]{\S\,\ref*{symbolproof}}\quad\hyperref[nt:ic1699]{p.\,\pageref*{nt:ic1699}}} \\
+$v$ & Integer part of half the number of offsets used for the counting lower bound. & \mbox{\hyperref[counts]{\S\,\ref*{counts}}\quad\hyperref[nt:ic1709]{p.\,\pageref*{nt:ic1709}}} \\
+$i,\ j$ & Indices representing a positive lag as $jv-i$. & \mbox{\hyperref[counts]{\S\,\ref*{counts}}\quad\hyperref[nt:ic1716]{p.\,\pageref*{nt:ic1716}}} \\
+$v^2$ & Largest lag guaranteed to occur by the two lists of offsets. & \mbox{\hyperref[counts]{\S\,\ref*{counts}}\quad\hyperref[nt:ic1716]{p.\,\pageref*{nt:ic1716}}} \\
+$\log_q,\ \log$ & Logarithm to base $q$ and natural logarithm, respectively. & \mbox{\hyperref[counts]{\S\,\ref*{counts}}\quad\hyperref[nt:ic1717]{p.\,\pageref*{nt:ic1717}}} \\
+$q^L$ & Total number of length-$L$ words on $q$ symbols before imposing restrictions. & \mbox{\hyperref[counts]{\S\,\ref*{counts}}\quad\hyperref[nt:ic1717]{p.\,\pageref*{nt:ic1717}}} \\
+$e^{-1}$ & Reciprocal of the base of natural logarithms in the window count estimate. & \mbox{\hyperref[counts]{\S\,\ref*{counts}}\quad\hyperref[nt:ic1723]{p.\,\pageref*{nt:ic1723}}} \\
+$C_q$ & Additive constant depending only on the alphabet size in the upper bound. & \mbox{\hyperref[counts]{\S\,\ref*{counts}}\quad\hyperref[nt:ic1724]{p.\,\pageref*{nt:ic1724}}} \\
+$a,\ c,\ a+c$ & Shorter and longer adjacent gaps and the full span of a triple. & \mbox{\hyperref[rotation]{\S\,\ref*{rotation}}\quad\hyperref[nt:ic1772]{p.\,\pageref*{nt:ic1772}}} \\
+$x_i,\ \theta,\ \{i\theta\}$ & Rotation symbol, rotation angle and fractional part of the phase at step $i$. & \mbox{\hyperref[rotation]{\S\,\ref*{rotation}}\quad\hyperref[nt:ic1774]{p.\,\pageref*{nt:ic1774}}} \\
+$y,\ j,\ \ell$ & Starting phase, alphabet boundary index and position inside the rotation window. & \mbox{\hyperref[rotation]{\S\,\ref*{rotation}}\quad\hyperref[nt:ic1780]{p.\,\pageref*{nt:ic1780}}} \\
+$\Vert u\Vert,\ G_q(\theta)$ & Distance to the nearest integer and longest arc of phases giving the same window. & \mbox{\hyperref[rotation]{\S\,\ref*{rotation}}\quad\hyperref[nt:ic1791]{p.\,\pageref*{nt:ic1791}}} \\
+$u,\ v$ & Reduced angles in the binary and ternary gap formulas, respectively. & \mbox{\hyperref[rotation]{\S\,\ref*{rotation}}\quad\hyperref[nt:ic1791]{p.\,\pageref*{nt:ic1791}}} \\
+$G_2,\ G_3$ & Largest rotation arcs on two and three letters, respectively. & \mbox{\hyperref[rotation]{\S\,\ref*{rotation}}\quad\hyperref[nt:ic1791]{p.\,\pageref*{nt:ic1791}}} \\
+$h$ & Excess of the larger adjacent gap over the smaller one. & \mbox{\hyperref[ranges]{\S\,\ref*{ranges}}\quad\hyperref[nt:ic1836]{p.\,\pageref*{nt:ic1836}}} \\
+$I_2,\ I_3$ & Intervals controlling the largest binary and ternary arcs in the first range. & \mbox{\hyperref[ranges]{\S\,\ref*{ranges}}\quad\hyperref[nt:ic1839]{p.\,\pageref*{nt:ic1839}}} \\
+$I_q$ & One of the two interval choices, according to the alphabet size. & \mbox{\hyperref[ranges]{\S\,\ref*{ranges}}\quad\hyperref[nt:ic1840]{p.\,\pageref*{nt:ic1840}}} \\
+$I,\ g$ & Interval about one sixth and common upper bound for the two arc lengths in the second range. & \mbox{\hyperref[ranges]{\S\,\ref*{ranges}}\quad\hyperref[nt:ic1859]{p.\,\pageref*{nt:ic1859}}} \\
+$p,\ t$ & Integer translate selected inside $aI$ and reduced value $a\theta-p$. & \mbox{\hyperref[ranges]{\S\,\ref*{ranges}}\quad\hyperref[nt:ic1861]{p.\,\pageref*{nt:ic1861}}} \\
+$z$ & Integer in the union of sliding intervals controlling the second gap. & \mbox{\hyperref[ranges]{\S\,\ref*{ranges}}\quad\hyperref[nt:ic1871]{p.\,\pageref*{nt:ic1871}}} \\
+$\sigma,\ b,\ \varepsilon$ & Sign selected by the residue of $h$, adjusted denominator and excess of the chosen angle over one sixth. & \mbox{\hyperref[ranges]{\S\,\ref*{ranges}}\quad\hyperref[nt:ic1877]{p.\,\pageref*{nt:ic1877}}} \\
+$j$ & One of the two multipliers for the remaining gaps in the third range. & \mbox{\hyperref[ranges]{\S\,\ref*{ranges}}\quad\hyperref[nt:ic1884]{p.\,\pageref*{nt:ic1884}}} \\
+$t,\ B$ & Numerator and denominator of a tested rational angle. & \mbox{\hyperref[rem]{\S\,\ref*{rem}}\quad\hyperref[nt:ic1896]{p.\,\pageref*{nt:ic1896}}} \\
+$U,\ H,\ d$ & Scaled reduced angle, required spacing in units of $1/(qB)$ and one of the three lags checked by the program. & \mbox{\hyperref[rem]{\S\,\ref*{rem}}\quad\hyperref[nt:ic1922]{p.\,\pageref*{nt:ic1922}}} \\
+\end{longtable}
+\normalsize
+\end{document}
